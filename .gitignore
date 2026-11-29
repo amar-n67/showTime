@@ -2,3 +2,9 @@ node_modules/
 .env
 dist/
 build/
+# Generated .NET and IDE outputs
+bin/
+obj/
+out/
+publish/
+*.lscache

@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace AmarShowsBook.Migrations
+namespace showTime.Migrations
 {
     /// <inheritdoc />
     public partial class AddAddressAndAuditColumns : Migration

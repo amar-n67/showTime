@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace AmarShowsBook.Migrations
+namespace showTime.Migrations
 {
     /// <inheritdoc />
     public partial class AddAuditToUser : Migration

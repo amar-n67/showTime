@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
+using showTime.Data;
+using showTime.Models;
 using System;
 using System.Linq;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class ScheduleController : Controller
     {

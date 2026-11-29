@@ -1,4 +1,4 @@
-namespace AmarShowsBook.Services
+namespace showTime.Services
 {
     public interface IActivityLogger
     {

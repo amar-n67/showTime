@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace AmarShowsBook.Migrations
+namespace showTime.Migrations
 {
     /// <inheritdoc />
     public partial class AddMovieSystem : Migration

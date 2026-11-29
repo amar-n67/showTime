@@ -1,6 +1,6 @@
-using AmarShowsBook.Data;
+using showTime.Data;
 
-namespace AmarShowsBook.Services
+namespace showTime.Services
 {
     public class RbacService
     {

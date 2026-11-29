@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.Admin;
-using AmarShowsBook.Models.ViewModels;
+using showTime.Models;
+using showTime.Models.Admin;
+using showTime.Models.ViewModels;
 
-namespace AmarShowsBook.Data
+namespace showTime.Data
 {
     public class ApplicationDbContext : DbContext
     {

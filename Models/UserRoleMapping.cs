@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
-namespace AmarShowsBook.Models;
+namespace showTime.Models;
 
 [Table("user_role_mappings")]
 public class UserRoleMapping

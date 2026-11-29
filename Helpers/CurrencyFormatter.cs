@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace AmarShowsBook.Helpers;
+namespace showTime.Helpers;
 
 public static class CurrencyFormatter
 {
