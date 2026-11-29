@@ -1,4 +1,4 @@
-namespace AmarShowsBook.Models.ViewModels
+namespace showTime.Models.ViewModels
 {
     // Central admin analytics dashboard model
     public class AdminDashboardViewModel

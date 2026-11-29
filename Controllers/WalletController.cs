@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Services;
 using System.Linq;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class WalletController : Controller
     {

@@ -1,14 +1,14 @@
-using AmarShowsBook.Services; // Added for activity logging
+using showTime.Services; // Added for activity logging
 using Npgsql;                 // Added for PostgreSQL exception handling
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.ViewModels;
+using showTime.Data;
+using showTime.Models;
+using showTime.Models.ViewModels;
 using System.Globalization;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class HomeController : Controller
     {

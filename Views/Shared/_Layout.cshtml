@@ -1,4 +1,4 @@
-﻿@inject AmarShowsBook.Services.RbacService RbacService
+﻿@inject showTime.Services.RbacService RbacService
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -744,12 +744,12 @@ html[data-theme="system"] .film-nav-btn {
 </style>
 <script>
 (function () {
-    if (localStorage.getItem("amarShowsThemeVersion") !== "3") {
-        localStorage.setItem("amarShowsTheme", "cinema");
-        localStorage.setItem("amarShowsThemeVersion", "3");
+    if (localStorage.getItem("showTimeThemeVersion") !== "3") {
+        localStorage.setItem("showTimeTheme", "cinema");
+        localStorage.setItem("showTimeThemeVersion", "3");
     }
 
-    const storedTheme = localStorage.getItem("amarShowsTheme") || "cinema";
+    const storedTheme = localStorage.getItem("showTimeTheme") || "cinema";
     document.documentElement.dataset.theme = storedTheme;
     document.documentElement.dataset.themeChoice = storedTheme;
 })();
@@ -922,7 +922,7 @@ footer {
     <div id="cinemaPopup" class="cinema-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="cinemaPopupTitle">
         <div class="cinema-popup-card">
             <div class="cinema-popup-strip">
-                <span id="cinemaPopupReel">AmarShowsBook</span>
+                <span id="cinemaPopupReel">showTime</span>
                 <span>Final Take</span>
             </div>
             <div class="cinema-popup-body">
@@ -1131,15 +1131,15 @@ updateDateTime();
 
     window.setAppTheme = function (choice) {
         const themeChoice = choice || "cinema";
-        localStorage.setItem("amarShowsTheme", themeChoice);
-        localStorage.setItem("amarShowsThemeVersion", "3");
+        localStorage.setItem("showTimeTheme", themeChoice);
+        localStorage.setItem("showTimeThemeVersion", "3");
         document.documentElement.dataset.themeChoice = themeChoice;
         document.documentElement.dataset.theme = themeChoice;
         markThemeButton(themeChoice);
     };
 
     document.addEventListener("DOMContentLoaded", function () {
-        const saved = localStorage.getItem("amarShowsTheme") || "cinema";
+        const saved = localStorage.getItem("showTimeTheme") || "cinema";
         window.setAppTheme(saved);
     });
 })();

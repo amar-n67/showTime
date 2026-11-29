@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     // Invoice analytics SQL view
     [Keyless]

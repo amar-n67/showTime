@@ -2,7 +2,7 @@
 // Activity Logger Service for .NET Web Application
 // Movie Booking System
 // =========================================================
-namespace AmarShowsBook.Services
+namespace showTime.Services
 {
 using NpgsqlTypes;
 using System.Text.Json;
