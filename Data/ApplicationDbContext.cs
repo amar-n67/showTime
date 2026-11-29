@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using AmarShowsBook.Models;
+using showTime.Models;
 
-namespace AmarShowsBook.Data
+namespace showTime.Data
 {
     public class ApplicationDbContext : DbContext
     {

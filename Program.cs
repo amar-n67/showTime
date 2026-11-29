@@ -1,4 +1,4 @@
-using AmarShowsBook.Data;
+using showTime.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

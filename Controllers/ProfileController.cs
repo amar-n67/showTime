@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
+using showTime.Data;
+using showTime.Models;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;

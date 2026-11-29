@@ -39,7 +39,7 @@ public class OtpController : Controller
             var mail = new MailMessage
             {
                 From = new MailAddress(smtpEmail),
-                Subject = "🎬 AmarShowsBook OTP Verification",
+                Subject = "🎬 showTime OTP Verification",
                 Body = $"Your OTP is {otp}\n\nValid for 5 minutes.\n\nEnjoy your show 🍿",
                 IsBodyHtml = false
             };

@@ -1,11 +1,11 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.ViewModels;
+using showTime.Data;
+using showTime.Models;
+using showTime.Models.ViewModels;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class HomeController : Controller
     {
