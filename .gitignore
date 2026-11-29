@@ -3,3 +3,10 @@ node_modules/
 dist/
 build/bin/
 obj/
+
+# Generated .NET and IDE outputs
+bin/
+obj/
+out/
+publish/
+*.lscache

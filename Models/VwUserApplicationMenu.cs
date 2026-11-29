@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     // SQL VIEW:
     // vw_user_application_menus

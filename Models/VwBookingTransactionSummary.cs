@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     // Map SQL view: vw_booking_transaction_summary
     [Keyless]

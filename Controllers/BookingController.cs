@@ -1,11 +1,11 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.ViewModels;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Models;
+using showTime.Models.ViewModels;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class BookingController : Controller
     {

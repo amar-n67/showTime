@@ -1,6 +1,6 @@
 ﻿{
   "profiles": {
-    "AmarShowsBook": {
+    "showTime": {
       "commandName": "Project",
       "launchBrowser": true,
       "applicationUrl": "http://localhost:5089",

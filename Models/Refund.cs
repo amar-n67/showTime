@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations.Schema;
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     [Table("refunds")]
     public class Refund
