@@ -1,14 +1,14 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.Admin;
-using AmarShowsBook.Models.ViewModels;
-using AmarShowsBook.Services;
-using AmarShowsBook.Helpers;
+using showTime.Data;
+using showTime.Models;
+using showTime.Models.Admin;
+using showTime.Models.ViewModels;
+using showTime.Services;
+using showTime.Helpers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class AdminController : Controller
     {

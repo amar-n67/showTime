@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models.Admin;
+namespace showTime.Models.Admin;
 
 [Table("vw_wallet_summary")]
 public class VwWalletSummary

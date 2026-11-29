@@ -1,4 +1,4 @@
-namespace AmarShowsBook.Models.Admin
+namespace showTime.Models.Admin
 {
     public class VwEnterpriseActivityLog
     {
