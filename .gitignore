@@ -10,3 +10,10 @@ obj/
 bin/
 obj/
 *.usersecrets
+
+# Generated .NET and IDE outputs
+bin/
+obj/
+out/
+publish/
+*.lscache

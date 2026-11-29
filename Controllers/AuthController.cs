@@ -1,13 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Models;
+using showTime.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class AuthController : Controller
     {

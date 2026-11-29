@@ -1,11 +1,11 @@
 @model BookingDraft
 @using System.Net
-@inject AmarShowsBook.Services.RbacService RbacService
+@inject showTime.Services.RbacService RbacService
 
 @{
-    var canUsePrintTools = AmarShowsBook.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
+    var canUsePrintTools = showTime.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
     var schedule = ViewBag.Schedule;
-    var user = ViewBag.User as AmarShowsBook.Models.User;
+    var user = ViewBag.User as showTime.Models.User;
     var seatCount = Model.SeatNumbers.Split(',').Length;
     var seatPrice = Model.TotalAmount / seatCount;
     var ticketUrl = ViewBag.TicketUrl as string ?? $"{Context.Request.Scheme}://{Context.Request.Host}/Booking/Ticket/{Model.Id}";

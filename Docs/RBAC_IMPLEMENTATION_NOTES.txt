@@ -1,4 +1,4 @@
-AmarShowsBook RBAC implementation notes
+showTime RBAC implementation notes
 
 Roles already defined in the roles table:
 AMAR_SUPER_ADMIN, AMAR_ADMIN, AMAR_OPERATIONS_MANAGER, AMAR_BOOKING_MANAGER,

@@ -1,6 +1,6 @@
 using System;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     public class ShowSchedule
     {

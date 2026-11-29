@@ -1,10 +1,10 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Models.ViewModels;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Models.ViewModels;
+using showTime.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class DeveloperController : Controller
     {

@@ -1,8 +1,8 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Helpers;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.ViewModels;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Helpers;
+using showTime.Models;
+using showTime.Models.ViewModels;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QRCoder;
@@ -10,7 +10,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class BookingController : Controller
     {

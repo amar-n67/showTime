@@ -1,7 +1,7 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AmarShowsBook.Controllers;
+namespace showTime.Controllers;
 
 public class ActivityController : Controller
 {

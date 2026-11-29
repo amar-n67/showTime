@@ -1,8 +1,8 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Filters;
-using AmarShowsBook.Helpers;
-using AmarShowsBook.Models;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Filters;
+using showTime.Helpers;
+using showTime.Models;
+using showTime.Services;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;

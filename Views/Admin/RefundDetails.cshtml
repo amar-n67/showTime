@@ -1,6 +1,6 @@
-@model AmarShowsBook.Models.Admin.VwRefundSummary
-@using AmarShowsBook.Helpers
-@inject AmarShowsBook.Services.RbacService RbacService
+@model showTime.Models.Admin.VwRefundSummary
+@using showTime.Helpers
+@inject showTime.Services.RbacService RbacService
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -86,7 +86,7 @@
 
         <div class="top-actions">
 
-            @if(AmarShowsBook.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService))
+            @if(showTime.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService))
             {
                 <button onclick="window.print()"
                         class="print-btn">
