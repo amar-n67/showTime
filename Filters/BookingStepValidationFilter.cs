@@ -1,10 +1,10 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
+using showTime.Data;
+using showTime.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Filters;
+namespace showTime.Filters;
 
 public class BookingStepValidationFilter : IAsyncActionFilter
 {

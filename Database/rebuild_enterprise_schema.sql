@@ -1,4 +1,4 @@
--- AmarShowsBook enterprise schema rebuild script
+-- showTime enterprise schema rebuild script
 -- Run on an empty PostgreSQL database.
 -- Order: extensions -> functions -> tables -> foreign keys -> indexes -> triggers -> seed data -> views.
 

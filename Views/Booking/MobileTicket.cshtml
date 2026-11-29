@@ -1,15 +1,15 @@
 @model BookingDraft
-@inject AmarShowsBook.Services.RbacService RbacService
+@inject showTime.Services.RbacService RbacService
 
 @{
-var canUsePrintTools = AmarShowsBook.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
+var canUsePrintTools = showTime.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
 var schedule=ViewBag.Schedule;
-var user=ViewBag.User as AmarShowsBook.Models.User;
-var summary=ViewBag.BookingSummary as AmarShowsBook.Models.VwBookingCompleteDetails;
-var transaction=ViewBag.Transaction as AmarShowsBook.Models.Transaction;
-var tickets=ViewBag.Tickets as List<AmarShowsBook.Models.Ticket> ?? new List<AmarShowsBook.Models.Ticket>();
+var user=ViewBag.User as showTime.Models.User;
+var summary=ViewBag.BookingSummary as showTime.Models.VwBookingCompleteDetails;
+var transaction=ViewBag.Transaction as showTime.Models.Transaction;
+var tickets=ViewBag.Tickets as List<showTime.Models.Ticket> ?? new List<showTime.Models.Ticket>();
 var screen=ViewBag.Screen as Screen;
-var venueInfo=ViewBag.Venue as AmarShowsBook.Models.Venue;
+var venueInfo=ViewBag.Venue as showTime.Models.Venue;
 var bookingRef=ViewBag.BookingRef as string ?? $"#{Model.Id}";
 var title = schedule?.Movie?.Title ?? schedule?.StandupShow?.Title ?? schedule?.LiveStream?.Title ?? "Show";
 var venue = venueInfo!=null

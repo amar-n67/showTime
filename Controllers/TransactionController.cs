@@ -1,9 +1,9 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     public class TransactionController : Controller
     {

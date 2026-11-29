@@ -1,4 +1,4 @@
-@model List<AmarShowsBook.Models.Admin.VwEnterpriseActivityLog>
+@model List<showTime.Models.Admin.VwEnterpriseActivityLog>
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -11,7 +11,7 @@
 
     int totalRecords = ViewBag.TotalRecords ?? Model.Count;
 
-    string ResolveActionName(AmarShowsBook.Models.Admin.VwEnterpriseActivityLog item)
+    string ResolveActionName(showTime.Models.Admin.VwEnterpriseActivityLog item)
     {
         if(string.Equals(item.action,"PAGE_VIEW",StringComparison.OrdinalIgnoreCase)
             && !string.IsNullOrWhiteSpace(item.description))

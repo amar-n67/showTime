@@ -1,7 +1,7 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace AmarShowsBook.Filters;
+namespace showTime.Filters;
 
 public class ActivityLoggingFilter : IAsyncActionFilter
 {

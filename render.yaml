@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: amarshowsbook
+    name: showTime
     runtime: docker
     plan: free
     autoDeploy: true
@@ -9,7 +9,7 @@ services:
         value: Production
       - key: DATABASE_URL
         fromDatabase:
-          name: amarshowsbook-db
+          name: showTime-db
           property: connectionString
       - key: Otp__Email__From
         sync: false
@@ -19,7 +19,7 @@ services:
         sync: false
 
 databases:
-  - name: amarshowsbook-db
-    databaseName: amarshowsbook
-    user: amarshowsbook
+  - name: showTime-db
+    databaseName: showTime
+    user: showTime
     plan: free

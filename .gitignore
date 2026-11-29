@@ -6,3 +6,10 @@ build/bin/
 obj/
 .DS_Store
 *.lscache
+
+# Generated .NET and IDE outputs
+bin/
+obj/
+out/
+publish/
+*.lscache

@@ -1,4 +1,4 @@
-@inject AmarShowsBook.Services.RbacService RbacService
+@inject showTime.Services.RbacService RbacService
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,7 +8,7 @@
 
     <script>
         (function () {
-            const savedTheme = localStorage.getItem("amarShowsTheme") || "cinema";
+            const savedTheme = localStorage.getItem("showTimeTheme") || "cinema";
             document.documentElement.dataset.theme = savedTheme;
         })();
     </script>
@@ -129,7 +129,7 @@
         "Transactions","Wallets","Notifications","ActivityLogs","Versions"
     }.Contains(currentAction);
     var canUsePrintTools =
-        AmarShowsBook.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
+        showTime.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
 }
 
 <body>
@@ -141,7 +141,7 @@
 
         <div class="admin-logo">
             <span class="admin-logo-mark">AS</span>
-            <span>AmarShowsBook</span>
+            <span>showTime</span>
         </div>
 
         <nav class="admin-nav" aria-label="Admin navigation">
@@ -285,8 +285,8 @@
 
     window.setAdminTheme = function (choice) {
         const theme = choice || "cinema";
-        localStorage.setItem("amarShowsTheme", theme);
-        localStorage.setItem("amarShowsThemeVersion", "3");
+        localStorage.setItem("showTimeTheme", theme);
+        localStorage.setItem("showTimeThemeVersion", "3");
         document.documentElement.dataset.theme = theme;
         markAdminTheme(theme);
     };
@@ -301,7 +301,7 @@
     };
 
     document.addEventListener("DOMContentLoaded", function () {
-        const saved = localStorage.getItem("amarShowsTheme") || "cinema";
+        const saved = localStorage.getItem("showTimeTheme") || "cinema";
         window.setAdminTheme(saved);
     });
 })();

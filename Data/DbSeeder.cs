@@ -1,9 +1,9 @@
-using AmarShowsBook.Models;
+using showTime.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 
-namespace AmarShowsBook.Data
+namespace showTime.Data
 {
     public static class DbSeeder
     {

@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     [Table("seat_locks")]
     public class SeatLock

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models.Admin
+namespace showTime.Models.Admin
 {
     [Table("activity_logs")]
     public class ActivityLog

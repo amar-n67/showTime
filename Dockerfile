@@ -15,7 +15,7 @@
 # ENV ASPNETCORE_URLS=http://+:8080
 # EXPOSE 8080
 
-# ENTRYPOINT ["dotnet", "AmarShowsBook.dll"]
+# ENTRYPOINT ["dotnet", "showTime.dll"]
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
@@ -38,4 +38,4 @@ ENV ASPNETCORE_URLS=http://+:10000
 
 EXPOSE 10000
 
-ENTRYPOINT ["dotnet","AmarShowsBook.dll"]
+ENTRYPOINT ["dotnet","showTime.dll"]

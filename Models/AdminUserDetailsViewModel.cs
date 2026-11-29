@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace AmarShowsBook.Models.ViewModels
+namespace showTime.Models.ViewModels
 {
     public class AdminUserDetailsViewModel
     {

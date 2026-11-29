@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     // Represents admin user management analytics view
     [Keyless]
