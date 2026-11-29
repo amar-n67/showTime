@@ -1,4 +1,4 @@
-@model List<AmarShowsBook.Models.VwTicketValidationSummary>
+@model List<showTime.Models.VwTicketValidationSummary>
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -10,14 +10,14 @@
     int securityIssueCount = ViewBag.SecurityIssueCount ?? Model.Count(x => x.IsSecurityIssue == 1);
     int validatedCount = ViewBag.ValidatedCount ?? Model.Count(x => x.IsSecurityIssue == 0);
     int activeDeviceCount = ViewBag.ActiveDeviceCount ?? 0;
-    var scannerDevices = ViewBag.ScannerDevices as List<AmarShowsBook.Models.Admin.ScannerDevice>
-        ?? new List<AmarShowsBook.Models.Admin.ScannerDevice>();
+    var scannerDevices = ViewBag.ScannerDevices as List<showTime.Models.Admin.ScannerDevice>
+        ?? new List<showTime.Models.Admin.ScannerDevice>();
 
     string Clean(string? value) => string.IsNullOrWhiteSpace(value) ? "NA" : value;
     string DateText(DateTime? value) => value.HasValue
         ? value.Value.ToString("dd MMM yyyy, hh:mm tt")
         : "NA";
-    string StatusClass(AmarShowsBook.Models.VwTicketValidationSummary item)
+    string StatusClass(showTime.Models.VwTicketValidationSummary item)
     {
         if (item.IsSecurityIssue == 1)
         {
@@ -265,7 +265,7 @@
         </table>
     </div>
 
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,

@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Helpers;
-using AmarShowsBook.Models;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Helpers;
+using showTime.Models;
+using showTime.Services;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using NpgsqlTypes;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     // This controller creates the session identity that the rest of the app trusts for RBAC and user-owned data.
     public class AuthController : Controller

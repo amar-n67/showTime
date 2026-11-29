@@ -1,7 +1,7 @@
 
-@model IEnumerable<AmarShowsBook.Models.Admin.VwRefundSummary>
-@using AmarShowsBook.Helpers
-@inject AmarShowsBook.Services.RbacService RbacService
+@model IEnumerable<showTime.Models.Admin.VwRefundSummary>
+@using showTime.Helpers
+@inject showTime.Services.RbacService RbacService
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Refund Management";
@@ -538,7 +538,7 @@
             </table>
         </div>
     </div>
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,

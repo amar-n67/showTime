@@ -1,5 +1,5 @@
-@model AmarShowsBook.Models.User
-@inject AmarShowsBook.Services.RbacService RbacService
+@model showTime.Models.User
+@inject showTime.Services.RbacService RbacService
 @{
     var profileName = string.IsNullOrWhiteSpace(Model.Name) ? "User" : Model.Name;
     var profileInitial = profileName.Trim()[0].ToString().ToUpperInvariant();

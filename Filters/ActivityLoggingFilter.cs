@@ -1,9 +1,9 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using System.Diagnostics;
 
-namespace AmarShowsBook.Filters;
+namespace showTime.Filters;
 
 // Writes a simple audit row after each MVC action so admin activity pages can show who did what.
 public class ActivityLoggingFilter : IAsyncActionFilter

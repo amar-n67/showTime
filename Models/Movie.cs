@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     public class Movie
     {

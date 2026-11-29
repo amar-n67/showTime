@@ -1,9 +1,9 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.Admin;
-using AmarShowsBook.Models.ViewModels;
-using AmarShowsBook.Services;
-using AmarShowsBook.Helpers;
+using showTime.Data;
+using showTime.Models;
+using showTime.Models.Admin;
+using showTime.Models.ViewModels;
+using showTime.Services;
+using showTime.Helpers;
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +16,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     // Admin pages all pass through OnActionExecutionAsync, so page access and button actions use the same RBAC map.
     public class AdminController : Controller

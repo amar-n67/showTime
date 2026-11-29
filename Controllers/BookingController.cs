@@ -1,8 +1,8 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Helpers;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.ViewModels;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Helpers;
+using showTime.Models;
+using showTime.Models.ViewModels;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QRCoder;
@@ -11,7 +11,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     // Booking flow: choose a schedule, lock seats, create a draft, pay, then issue tickets and QR data.
     public class BookingController : Controller
@@ -2932,7 +2932,7 @@ private static string BuildDownloadTicketHtml(
             .ToString("dd MMM yyyy, hh:mm tt");
 
     var amount =
-        AmarShowsBook.Helpers.CurrencyFormatter.FormatRupees(
+        global::showTime.Helpers.CurrencyFormatter.FormatRupees(
             booking.PayableAmount ?? booking.TotalAmount);
 
     var qrData =

@@ -1,6 +1,6 @@
-namespace AmarShowsBook.Services
+namespace showTime.Services
 {
-    using AmarShowsBook.Helpers;
+    using showTime.Helpers;
     using Microsoft.AspNetCore.Http;
     using Npgsql;
     using NpgsqlTypes;

@@ -1,6 +1,6 @@
-@model AmarShowsBook.Models.ViewModels.AdminDashboardViewModel
-@using AmarShowsBook.Helpers
-@inject AmarShowsBook.Services.RbacService RbacService
+@model showTime.Models.ViewModels.AdminDashboardViewModel
+@using showTime.Helpers
+@inject showTime.Services.RbacService RbacService
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -36,8 +36,8 @@
     var canCancelBookings =
         hasDashboardUserId &&
         (isDumAdmin || RbacAuthorizationHelper.CanAccess(Context, RbacService, "BOOKING", "CANCEL"));
-    var supportProfile = ViewBag.SupportProfile as AmarShowsBook.Models.ViewModels.DeveloperVM
-        ?? new AmarShowsBook.Models.ViewModels.DeveloperVM
+    var supportProfile = ViewBag.SupportProfile as showTime.Models.ViewModels.DeveloperVM
+        ?? new showTime.Models.ViewModels.DeveloperVM
         {
             SupportPhone = "+91 9651698863",
             SupportWhatsAppPhone = "+91 9651698863",

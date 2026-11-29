@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Services;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     // Customer wallet pages read the wallet summary view; balance changes are written by booking and admin flows.
     public class WalletController : Controller

@@ -1,6 +1,6 @@
-using AmarShowsBook.Models.Admin;
+using showTime.Models.Admin;
 
-namespace AmarShowsBook.Models.ViewModels
+namespace showTime.Models.ViewModels
 {
     public class RefundDashboardViewModel
     {

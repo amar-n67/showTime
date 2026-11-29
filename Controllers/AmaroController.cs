@@ -1,10 +1,10 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Helpers;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Helpers;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Controllers;
+namespace showTime.Controllers;
 
 // Amaro reads from application data first, then limits every shortcut to the user's current role.
 public class AmaroController : Controller

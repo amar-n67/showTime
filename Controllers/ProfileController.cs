@@ -1,9 +1,9 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 using Npgsql;
 using Microsoft.AspNetCore.Mvc;             
-using AmarShowsBook.Data;               
-using AmarShowsBook.Helpers;
-using AmarShowsBook.Models;                             
+using showTime.Data;               
+using showTime.Helpers;
+using showTime.Models;                             
 using System.IO;
 using System.Text.RegularExpressions;                   
 

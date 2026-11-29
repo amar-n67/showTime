@@ -1,6 +1,6 @@
-@model List<AmarShowsBook.Models.VwBookingTransactionSummary>
+@model List<showTime.Models.VwBookingTransactionSummary>
 
-@using AmarShowsBook.Helpers
+@using showTime.Helpers
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -316,7 +316,7 @@
     </div>
 
 
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,

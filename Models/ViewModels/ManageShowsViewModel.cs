@@ -1,4 +1,4 @@
-namespace AmarShowsBook.Models.ViewModels;
+namespace showTime.Models.ViewModels;
 
 public class ManageShowsViewModel
 {

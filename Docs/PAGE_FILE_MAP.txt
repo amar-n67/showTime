@@ -12,7 +12,7 @@ Application startup and calling sequence
   Environment: Development
   Browser auto-launch in launchSettings is false, but Program.cs opens the browser in development after the server starts.
 
-- Project file: AmarShowsBook.csproj
+- Project file: showTime.csproj
   Purpose: Declares this as an ASP.NET Core web project, targets net10.0, and lists packages such as EF Core, Npgsql, ClosedXML, QRCoder, BCrypt, SendGrid, and Razor runtime compilation.
 
 - Starter file: Program.cs

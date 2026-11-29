@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Mail;
 
-namespace AmarShowsBook.Services;
+namespace showTime.Services;
 
 public record OtpDeliveryResult(bool Success, bool IsConfigured, string Message);
 

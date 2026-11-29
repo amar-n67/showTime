@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace AmarShowsBook.Services;
+namespace showTime.Services;
 
 // Keeps audit metadata useful while preventing passwords, OTPs, cards, and tokens from entering activity logs.
 public static class AuditValueSanitizer

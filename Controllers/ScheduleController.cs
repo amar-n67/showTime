@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Models;
+using showTime.Services;
 using System.Globalization;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     // Legacy scheduling page for adding a single show time; admin show-management pages handle richer edits.
     public class ScheduleController : Controller

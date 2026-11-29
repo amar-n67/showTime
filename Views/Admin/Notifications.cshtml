@@ -1,5 +1,5 @@
-@using AmarShowsBook.Models.ViewModels
-@model IEnumerable<AmarShowsBook.Models.Admin.VwNotificationCenter>
+@using showTime.Models.ViewModels
+@model IEnumerable<showTime.Models.Admin.VwNotificationCenter>
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -578,7 +578,7 @@
     </details>
 
 
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,

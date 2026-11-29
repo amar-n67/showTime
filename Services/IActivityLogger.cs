@@ -1,4 +1,4 @@
-namespace AmarShowsBook.Services
+namespace showTime.Services
 {
     // Shared audit writer used by controllers, filters, and lightweight client-event endpoints.
     // Keep this interface broad enough for business events and failures without leaking database details.

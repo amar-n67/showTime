@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using AmarShowsBook.Models;
-using AmarShowsBook.Models.Admin;
-using AmarShowsBook.Models.ViewModels;
+using showTime.Models;
+using showTime.Models.Admin;
+using showTime.Models.ViewModels;
 
-namespace AmarShowsBook.Data
+namespace showTime.Data
 {
     // One EF context maps both writable tables and read-only SQL views used by public pages, admin reports, RBAC, and Amaro.
     public class ApplicationDbContext : DbContext

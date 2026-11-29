@@ -1,11 +1,11 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Models;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Models;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Filters;
+namespace showTime.Filters;
 
 // Keeps users inside their own booking flow: draft pages, QR payment, and confirmation must match the session user.
 public class BookingStepValidationFilter : IAsyncActionFilter

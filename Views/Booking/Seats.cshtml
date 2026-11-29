@@ -1,9 +1,9 @@
-@model AmarShowsBook.Models.ShowSchedule
-@inject AmarShowsBook.Services.RbacService RbacService
+@model showTime.Models.ShowSchedule
+@inject showTime.Services.RbacService RbacService
 
 @{
     ViewData["Title"]="Seat Booking";
-    var canUsePrintTools = AmarShowsBook.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
+    var canUsePrintTools = showTime.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
 
     var title=
     Model.Type=="Movie"
@@ -23,11 +23,11 @@
 
     var seats=
 ViewBag.Seats
-as List<AmarShowsBook.Models.ViewModels.SeatVM>;
+as List<showTime.Models.ViewModels.SeatVM>;
 
 var availableDates=
 ViewBag.AvailableDates
-as List<AmarShowsBook.Models.ShowSchedule>;
+as List<showTime.Models.ShowSchedule>;
 
 var trailerUrl=
 ViewBag.TrailerUrl as string;
@@ -39,7 +39,7 @@ var screen=
 ViewBag.Screen as Screen;
 
 var venueInfo=
-ViewBag.Venue as AmarShowsBook.Models.Venue;
+ViewBag.Venue as showTime.Models.Venue;
 
 var theaterDetails =
 venueInfo!=null

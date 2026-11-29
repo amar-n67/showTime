@@ -19,4 +19,4 @@ ENV ASPNETCORE_URLS=http://+:9090
 
 EXPOSE 9090
 
-ENTRYPOINT ["dotnet","AmarShowsBook.dll"]
+ENTRYPOINT ["dotnet","showTime.dll"]

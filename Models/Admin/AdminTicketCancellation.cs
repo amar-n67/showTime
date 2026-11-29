@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models.Admin;
+namespace showTime.Models.Admin;
 
 [Table("admin_ticket_cancellations")]
 public class AdminTicketCancellation

@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models.Admin
+namespace showTime.Models.Admin
 {
     [Table("refund_action_logs")]
     public class RefundActionLog

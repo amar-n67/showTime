@@ -1,4 +1,4 @@
-@model IEnumerable<AmarShowsBook.Models.Admin.ApplicationVersion>
+@model IEnumerable<showTime.Models.Admin.ApplicationVersion>
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Application Versions";
@@ -144,7 +144,7 @@
         </table>
     </div>
 
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,

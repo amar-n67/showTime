@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     [Table("payment_method_details")]
     public class PaymentMethodDetail

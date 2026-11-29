@@ -1,8 +1,8 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace AmarShowsBook.Filters;
+namespace showTime.Filters;
 
 // Runs before controller actions to require login and block role-protected routes early.
 public class SessionAuthorizeFilter : IAsyncActionFilter

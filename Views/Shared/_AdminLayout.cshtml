@@ -1,4 +1,4 @@
-@inject AmarShowsBook.Services.RbacService RbacService
+@inject showTime.Services.RbacService RbacService
 <!DOCTYPE html>
 <html>
 <head>
@@ -477,7 +477,7 @@
         .Where(option => !string.IsNullOrWhiteSpace(option.Value))
         .ToArray();
     var canUsePrintTools =
-        AmarShowsBook.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
+        showTime.Helpers.RbacAuthorizationHelper.CanUsePrintTools(Context, RbacService);
     var canUseProtectedCapture =
         hasUserId &&
         RbacService.HasAnyActiveRole(currentUserId, "AMAR_SUPER_ADMIN", "AMAR_ADMIN");

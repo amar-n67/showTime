@@ -1,12 +1,12 @@
 @model BookingDraft
-@using AmarShowsBook.Helpers
+@using showTime.Helpers
 
 @{
     var schedule = ViewBag.Schedule;
     var user = ViewBag.User;
-    var wallet = ViewBag.Wallet as AmarShowsBook.Models.Admin.VwWalletSummary;
+    var wallet = ViewBag.Wallet as showTime.Models.Admin.VwWalletSummary;
     var screen = ViewBag.Screen as Screen;
-    var venueInfo = ViewBag.Venue as AmarShowsBook.Models.Venue;
+    var venueInfo = ViewBag.Venue as showTime.Models.Venue;
 
     var walletAmountUsed =
     ViewBag.WalletAmountUsed as decimal? ?? 0;

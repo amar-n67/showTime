@@ -1,6 +1,6 @@
-@model IEnumerable<AmarShowsBook.Models.Admin.VwWalletSummary>
+@model IEnumerable<showTime.Models.Admin.VwWalletSummary>
 
-@using AmarShowsBook.Helpers
+@using showTime.Helpers
 
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -8,8 +8,8 @@
     ViewData["Title"] = "Wallets";
 
     var walletStatusHistory =
-        ViewBag.WalletStatusHistory as Dictionary<long, List<AmarShowsBook.Models.Admin.WalletStatusHistory>>
-        ?? new Dictionary<long, List<AmarShowsBook.Models.Admin.WalletStatusHistory>>();
+        ViewBag.WalletStatusHistory as Dictionary<long, List<showTime.Models.Admin.WalletStatusHistory>>
+        ?? new Dictionary<long, List<showTime.Models.Admin.WalletStatusHistory>>();
 
     int currentPage = ViewBag.CurrentPage ?? 1;
 
@@ -173,7 +173,7 @@
                         var historyRows =
                             walletStatusHistory.TryGetValue(item.WalletId, out var foundHistory)
                                 ? foundHistory
-                                : new List<AmarShowsBook.Models.Admin.WalletStatusHistory>();
+                                : new List<showTime.Models.Admin.WalletStatusHistory>();
                         var latestHistory = historyRows
                             .OrderByDescending(x => x.CreatedAt)
                             .FirstOrDefault();
@@ -462,7 +462,7 @@
     </div>
 
 
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,

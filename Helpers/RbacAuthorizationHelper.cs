@@ -1,6 +1,6 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 
-namespace AmarShowsBook.Helpers
+namespace showTime.Helpers
 {
     public static class RbacAuthorizationHelper
     {

@@ -1,7 +1,7 @@
-using AmarShowsBook.Services;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace AmarShowsBook.Controllers;
+namespace showTime.Controllers;
 
 // Receives browser-side activity such as button clicks that never reach a normal MVC action by themselves.
 public class ActivityController : Controller

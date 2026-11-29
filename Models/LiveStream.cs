@@ -1,4 +1,4 @@
-namespace AmarShowsBook.Models
+namespace showTime.Models
 {
     public class LiveStream
     {

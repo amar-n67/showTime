@@ -1,9 +1,9 @@
-using AmarShowsBook.Data;
-using AmarShowsBook.Services;
+using showTime.Data;
+using showTime.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace AmarShowsBook.Controllers
+namespace showTime.Controllers
 {
     // Customer transaction pages always filter by the signed-in user before showing payment history or details.
     public class TransactionController : Controller

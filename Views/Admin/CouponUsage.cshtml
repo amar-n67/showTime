@@ -1,5 +1,5 @@
-@model IEnumerable<AmarShowsBook.Models.Admin.VwCouponUsage>
-@using AmarShowsBook.Helpers
+@model IEnumerable<showTime.Models.Admin.VwCouponUsage>
+@using showTime.Helpers
 @{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Coupon Used";
@@ -106,7 +106,7 @@
         </table>
     </div>
 
-    @await Html.PartialAsync("_AdminPagination", new AmarShowsBook.Models.ViewModels.AdminPaginationViewModel
+    @await Html.PartialAsync("_AdminPagination", new showTime.Models.ViewModels.AdminPaginationViewModel
     {
         CurrentPage = currentPage,
         TotalPages = totalPages,
