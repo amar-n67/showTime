@@ -13,6 +13,8 @@ Consolidated on 29 November 2026 into `showTime-v1-main`.
 | `main` | `98f64e76af13294e24817dc78771f741d3e40288` |
 | `migration-reset` | `593b9edfe498eca1ba59f3427bef4e75dcda3593` |
 
+Local-only `admin-dashboard-redesign` tip `a9cfddf4f509ac2a38e676158507c8231b9a84dd` was also merged before local cleanup.
+
 Every listed source tip is an ancestor of the consolidated branch. The original commits remain available through Git history after the source branch names are removed.
 
 Conflicting older snapshots were reconciled against the latest core implementation. Current authentication, RBAC, booking flows, startup helpers, audit logging types, and the coherent EF migration set were retained. Older temporary startup/migration disabling and obsolete schemas were not reintroduced. Non-conflicting repository tooling configuration was retained.
