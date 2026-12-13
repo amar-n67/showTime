@@ -1254,3 +1254,21 @@
     color: #1c1917 !important; text-shadow: none !important;
   }
 }
+
+/* Logo typography: preserve the surrounding font size and literal brand text. */
+html[data-theme] body.showtime-refresh[data-ui-page] .showtime-wordmark {
+  display: inline !important; white-space: nowrap !important;
+  font: inherit !important; letter-spacing: inherit; text-transform: none !important;
+}
+html[data-theme] body.showtime-refresh[data-ui-page] .showtime-wordmark > span {
+  display: inline !important; margin: 0 !important; padding: 0 !important;
+  font: inherit !important; text-transform: none !important; text-shadow: none !important;
+}
+html[data-theme] body.showtime-refresh[data-ui-page] .showtime-wordmark > .showtime-wordmark-show { color: #111111 !important; }
+html[data-theme] body.showtime-refresh[data-ui-page] .showtime-wordmark > .showtime-wordmark-time { color: #d71920 !important; }
+@media screen {
+  html[data-theme="dark"] body.showtime-refresh[data-ui-page] .showtime-wordmark {
+    background: #fffdf8; border-radius: 3px; padding: 0 3px;
+    box-decoration-break: clone;
+  }
+}
