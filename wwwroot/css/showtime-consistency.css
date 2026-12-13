@@ -569,3 +569,51 @@
   }
   body.showtime-refresh[data-ui-page] .location-panel label { font-size: 11px !important; font-weight: 550 !important; }
 }
+
+/* Help menus must escape their surface without a hover gap or moving hit area. */
+@media screen {
+  body.showtime-refresh[data-ui-page] .cinema-popup-card {
+    overflow: visible !important; max-height: none;
+  }
+  body.showtime-refresh[data-ui-page] .cinema-popup-body {
+    max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain;
+  }
+  body.showtime-refresh[data-ui-page] .cinema-popup-strip { border-radius: 9px 9px 0 0; }
+  body.showtime-refresh[data-ui-page] :is(.film-support-menu, .alert-support-menu) {
+    position: relative; overflow: visible !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-support-dropdown, .alert-support-options) {
+    top: 100%; bottom: auto; left: auto; right: 0;
+    margin: 0 !important; transform: none !important; transition: opacity .12s ease;
+    z-index: 1100; min-width: 160px; max-width: calc(100vw - 24px);
+    overflow: visible !important; max-height: none;
+    background: var(--ui-surface); border-radius: 8px;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-support-dropdown, .alert-support-options)::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 6px;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-support-menu, .alert-support-menu):is(:hover, :focus-within, .support-open)
+    > :is(.film-support-dropdown, .alert-support-options) {
+    opacity: 1; pointer-events: auto; transform: none !important;
+  }
+  body.showtime-refresh[data-ui-page] .cinema-popup-support-options {
+    top: auto !important; bottom: 100% !important; right: 0; left: auto;
+  }
+  body.showtime-refresh[data-ui-page] .cinema-popup-support-options::before {
+    top: auto; bottom: -6px;
+  }
+  body.showtime-refresh[data-ui-page] .alert:has(.alert-support-menu) {
+    overflow: visible !important;
+  }
+  body.showtime-refresh[data-ui-page] .alert:has(.alert-support-menu:is(:hover, :focus-within, .support-open)) {
+    position: relative; z-index: 1100;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-support-dropdown, .alert-support-options) a {
+    display: flex; align-items: center; gap: 6px; min-height: 36px !important;
+    padding: 7px 9px !important; font-size: 12px !important; font-weight: 500 !important;
+    color: var(--ui-ink) !important; background: var(--ui-surface) !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-support-dropdown, .alert-support-options) a:is(:hover, :focus-visible) {
+    color: var(--ui-primary) !important; background: var(--ui-soft) !important;
+  }
+}
