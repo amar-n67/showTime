@@ -277,39 +277,39 @@
 
 /* One compact filter row with accessible labels and no duplicated decoration. */
 @media screen {
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel {
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel {
     display: flex !important; flex-wrap: nowrap !important; align-items: center;
     gap: 6px !important; padding: 8px !important; margin-bottom: 10px !important;
     border-radius: 8px !important; overflow-x: auto;
   }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-field {
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel .ui-filter-field {
     position: relative; display: block; flex: 1 0 115px; min-width: 115px;
   }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-field:first-child { flex: 1.5 0 150px; }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-label {
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel .ui-filter-field:first-child { flex: 1.5 0 150px; }
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel .ui-filter-label {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-label::before,
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-label::after { content: none !important; }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel :is(input, select) {
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel .ui-filter-label::before,
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel .ui-filter-label::after { content: none !important; }
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel :is(input, select) {
     width: 100%; min-width: 0; min-height: 32px !important; height: 32px !important;
     padding: 6px 8px !important; font-size: 11px !important; font-weight: 450 !important;
     border: 1px solid var(--ui-line) !important; border-radius: 6px !important;
     background-color: var(--ui-surface) !important;
   }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel select { padding-right: 24px !important; }
-  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel [data-app-filter-reset] {
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel select { padding-right: 24px !important; }
+  body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel [data-app-filter-reset] {
     flex: 0 0 auto; width: auto !important; min-width: 0 !important; max-width: none;
     min-height: 32px !important; height: 32px !important; margin: 0; padding: 5px 9px !important;
     border-radius: 6px !important; font-weight: 500 !important; line-height: 1.25 !important;
     font-size: 11px !important; white-space: nowrap;
   }
   @media (max-width: 600px), (pointer: coarse) {
-    body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel :is(input, select) {
+    body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel :is(input, select) {
       min-height: 36px !important; height: 36px !important; font-size: 16px !important;
     }
-    body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel [data-app-filter-reset] { min-height: 36px !important; height: 36px !important; }
+    body.showtime-refresh[data-ui-page]:not([data-ui-page="booking-seats"]) .app-filter-panel [data-app-filter-reset] { min-height: 36px !important; height: 36px !important; }
   }
 }
 
@@ -344,5 +344,83 @@
   body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-popover::after { display: none; }
   body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info:is(:hover, :focus-within) .app-info-popover {
     transform: translate(0, 0);
+  }
+}
+
+/* Shared compact controls for admin lists, discovery, news and page searches. */
+@media screen {
+  body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel) {
+    padding: 8px !important; border-radius: 8px !important; overflow-x: auto;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel) > .row {
+    display: flex !important; flex-wrap: nowrap !important; align-items: center !important;
+    gap: 6px !important; margin: 0 !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel) > .row > div {
+    flex: 1 0 120px !important; width: auto !important; min-width: 120px;
+    padding: 0 !important; margin: 0 !important;
+  }
+  body.showtime-refresh[data-ui-page] .admin-filter-panel > .row > div:last-child {
+    flex: 0 0 auto !important; min-width: 0;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel) label,
+  body.showtime-refresh[data-ui-page] .showtime-controls > :is(.location-field, .location-picker) > label,
+  body.showtime-refresh[data-ui-page] .news-controls > label > span {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  body.showtime-refresh[data-ui-page] .news-controls {
+    display: flex !important; flex-wrap: nowrap !important; align-items: center !important;
+    gap: 6px !important; padding: 8px !important; overflow-x: auto;
+  }
+  body.showtime-refresh[data-ui-page] .news-controls > label {
+    flex: 1 0 130px; min-width: 130px; margin: 0;
+  }
+  body.showtime-refresh[data-ui-page] .showtime-controls {
+    grid-template-columns: minmax(150px, 2fr) repeat(3, minmax(120px, 1fr)) auto !important;
+    gap: 6px !important; padding: 8px !important; overflow-x: auto;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel, .news-controls, .showtime-controls,
+    .app-page-search, .admin-search, .admin-page-search-form) :is(input:not([type="hidden"]), select, button),
+  body.showtime-refresh[data-ui-page] :is(.panel-search, #ottSearch) {
+    min-height: 32px !important; height: 32px !important; padding: 5px 8px !important;
+    font-size: 11px !important; font-weight: 450 !important; line-height: 1.35 !important;
+    border-radius: 6px !important; box-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel, .news-controls, .showtime-controls) select {
+    padding-right: 24px !important;
+  }
+  body.showtime-refresh[data-ui-page] :is([data-page-filter-reset], .news-reset-button, .news-home-button,
+    .showtime-clear-btn, .admin-page-search-form button, .app-search-clear) {
+    flex: 0 0 auto; width: auto !important; min-width: 0 !important;
+    padding: 5px 9px !important; white-space: nowrap;
+  }
+  body.showtime-refresh[data-ui-page] :is(.app-search-mark, .showtime-clear-icon,
+    .app-page-search .action-icon-inline, .admin-search .action-icon-inline) { display: none !important; }
+  body.showtime-refresh[data-ui-page] .showtime-filter-toggle small { display: none; }
+  body.showtime-refresh[data-ui-page] :is(.app-page-search, .admin-page-search-form) {
+    display: flex !important; flex-direction: row !important; align-items: center; gap: 6px;
+  }
+  @media (max-width: 600px), (pointer: coarse) {
+    body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel, .news-controls, .showtime-controls,
+      .app-page-search, .admin-search, .admin-page-search-form) :is(input:not([type="hidden"]), select, button),
+    body.showtime-refresh[data-ui-page] :is(.panel-search, #ottSearch) {
+      min-height: 36px !important; height: 36px !important;
+    }
+    body.showtime-refresh[data-ui-page] :is(.admin-filter-panel, .coupon-filter-panel, .news-controls, .showtime-controls,
+      .app-page-search, .admin-search, .admin-page-search-form) :is(input:not([type="hidden"]), select),
+    body.showtime-refresh[data-ui-page] :is(.panel-search, #ottSearch) { font-size: 16px !important; }
+  }
+}
+
+@media screen {
+  body.showtime-refresh[data-ui-page] .showtime-controls .search-filter-field {
+    grid-column: auto !important; order: 0 !important;
+  }
+  body.showtime-refresh[data-ui-page] .coupon-filter-panel > .row > div:last-child {
+    flex: 0 0 auto !important; min-width: 0;
+  }
+  body.showtime-refresh[data-ui-page] .coupon-filter-panel button {
+    width: auto !important; min-width: 0 !important; white-space: nowrap;
   }
 }
