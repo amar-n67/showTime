@@ -38,7 +38,7 @@ test('explicit Dark and Light ignore device changes', () => {
 test('Cinema remains a distinct saved choice', () => {
     const s = setup('cinema');
     assert.equal(s.root.dataset.theme, 'cinema');
-    assert.equal(s.root.style.colorScheme, 'dark');
+    assert.equal(s.root.style.colorScheme, 'light');
 });
 test('Light alias preserves legacy White storage compatibility', () => {
     const s = setup();

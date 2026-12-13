@@ -997,13 +997,13 @@
     --app-input-disabled: #262d36; --app-input-disabled-text: #a3afbe;
   }
   html[data-theme="cinema"] body.showtime-refresh {
-    --ui-bg: #10151c; --ui-surface: #1b2430; --ui-ink: #f4f1e9; --ui-muted: #b4beca;
-    --ui-line: #354253; --ui-soft: #283647; --ui-hero: linear-gradient(120deg, #26374b, #1b2939 60%, #30363b);
-    --ui-primary: #e6b765; --ui-primary-hover: #f4d298; --ui-rose: #df9c87;
-    --ui-sidebar: linear-gradient(180deg, #131c28, #1d2b3d 70%, #25313c);
-    --ui-sidebar-ink: #cfdae6; --ui-sidebar-active: #35465a; --ui-sidebar-active-ink: #f5d296;
-    --app-input-border: #46566b; --app-input-disabled: #26313f; --app-input-disabled-text: #adbaca;
-    --app-accent: #e6b765; --admin-gold: #e6b765;
+    --ui-bg: #fff9f0; --ui-surface: #fffdf8; --ui-ink: #302b35; --ui-muted: #6f6471;
+    --ui-line: #e4d4c9; --ui-soft: #f7e8da; --ui-hero: linear-gradient(120deg, #fff0cc, #f9dfe1 55%, #dceff1);
+    --ui-primary: #955235; --ui-primary-hover: #733d28; --ui-rose: #a65370;
+    --ui-sidebar: linear-gradient(180deg, #fff1d6, #f8e2e3 65%, #e0f0ee);
+    --ui-sidebar-ink: #493d4d; --ui-sidebar-active: #f1d9bf; --ui-sidebar-active-ink: #663f29;
+    --app-input-border: #d9c4b6; --app-input-disabled: #f0e7df; --app-input-disabled-text: #756773;
+    --app-accent: #955235; --admin-gold: #955235;
   }
   html[data-theme] body.showtime-refresh[data-ui-page] .admin-sidebar {
     background: var(--ui-sidebar) !important; color: var(--ui-sidebar-ink) !important;
@@ -1030,36 +1030,44 @@
   }
 }
 
-/* Cinema is a visibly distinct night palette, including legacy page surfaces. */
+/* Cinema uses a distinct light pastel palette, including legacy page surfaces. */
 @media screen {
   html[data-theme="cinema"] body.showtime-refresh[data-ui-page] {
-    --ui-bg: #10151c !important; --ui-surface: #1b2430 !important;
-    --ui-ink: #f4f1e9 !important; --ui-muted: #b4beca !important;
-    --ui-line: #354253 !important; --ui-soft: #283647 !important;
-    --ui-primary: #e6b765 !important; --ui-primary-hover: #f4d298 !important;
-    --ui-hero: linear-gradient(115deg, #26374b, #1b2939 60%, #30363b) !important;
-    --ui-sidebar: linear-gradient(180deg, #131c28, #1d2b3d 65%, #25313c) !important;
-    --ui-sidebar-ink: #cfdae6 !important; --ui-sidebar-active: #35465a !important;
-    --ui-sidebar-active-ink: #f5d296 !important;
-    background: radial-gradient(ellipse at top right, #20334a 0, transparent 55%), #10151c !important;
-    color: #f4f1e9 !important;
+    --ui-bg: #fff9f0 !important; --ui-surface: #fffdf8 !important;
+    --ui-ink: #302b35 !important; --ui-muted: #6f6471 !important;
+    --ui-line: #e4d4c9 !important; --ui-soft: #f7e8da !important;
+    --ui-primary: #955235 !important; --ui-primary-hover: #733d28 !important;
+    --ui-hero: linear-gradient(115deg, #fff0cc, #f9dfe1 55%, #dceff1) !important;
+    --ui-sidebar: linear-gradient(180deg, #fff1d6, #f8e2e3 65%, #e0f0ee) !important;
+    --ui-sidebar-ink: #493d4d !important; --ui-sidebar-active: #f1d9bf !important;
+    --ui-sidebar-active-ink: #663f29 !important;
+    background: radial-gradient(ellipse at top right, #f9dfce 0, transparent 55%), #fff9f0 !important;
+    color: #302b35 !important;
   }
   html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.film-navbar, .admin-topbar) {
-    background: linear-gradient(110deg, #172230, #25364a 65%, #293441) !important;
-    color: #f4f1e9 !important; border-color: #79613c !important;
+    background: linear-gradient(110deg, #fff0cc, #f9dfe1 55%, #dceff1) !important;
+    color: #302b35 !important; border-color: #dbc4a8 !important;
   }
   html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.ui-discover-header,
     .booking-header, .transaction-hero, .wallet-header, .developer-hero, .profile-hero) {
-    background: var(--ui-hero) !important; border: 1px solid #79613c !important;
-    color: #f4f1e9 !important;
+    background: var(--ui-hero) !important; border: 1px solid #dbc4a8 !important;
+    color: #302b35 !important;
   }
   html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.card, .booking-card,
     .wallet-card:not(.wallet-card-feature), .transaction-stat, .dev-card, .profile-shell,
     .admin-detail-panel, .dashboard-card, .stat-card, .modal-content) {
-    background: #1b2430 !important; border-color: #354253 !important; color: #f4f1e9 !important;
+    background: #fffdf8 !important; border-color: #e4d4c9 !important; color: #302b35 !important;
   }
-  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.film-nav-label, .film-email, .film-brand, .admin-logo) { color: #f4f1e9 !important; }
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.film-nav-label, .film-email, .film-brand, .admin-logo) { color: #302b35 !important; }
   html[data-theme="cinema"] body.showtime-refresh[data-ui-page] .table thead th {
-    background: #283647 !important; color: #e6b765 !important;
+    background: #f7e8da !important; color: #955235 !important;
   }
+}
+
+@media screen {
+  html[data-theme] body.showtime-refresh[data-ui-page] :is([data-theme-choice="cinema"], [data-admin-theme="cinema"]):not(:hover) {
+    background: linear-gradient(110deg, #fff0cc, #f9dfe1 55%, #dceff1) !important;
+    color: #493d4d !important; border-color: #c9aa92 !important;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] [data-theme-choice="cinema"]:not(:hover) > span { color: #493d4d !important; }
 }

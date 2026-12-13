@@ -16,7 +16,7 @@
         const root = document.documentElement;
         root.dataset.themeChoice = choice;
         root.dataset.theme = resolved;
-        root.style.colorScheme = resolved === 'dark' || resolved === 'cinema' ? 'dark' : 'light';
+        root.style.colorScheme = resolved === 'dark' ? 'dark' : 'light';
         if (persist) {
             try {
                 localStorage.setItem('showTimeTheme', choice);
