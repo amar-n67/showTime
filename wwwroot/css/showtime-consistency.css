@@ -277,39 +277,39 @@
 
 /* One compact filter row with accessible labels and no duplicated decoration. */
 @media screen {
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel {
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel {
     display: flex !important; flex-wrap: nowrap !important; align-items: center;
     gap: 6px !important; padding: 8px !important; margin-bottom: 10px !important;
     border-radius: 8px !important; overflow-x: auto;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel .ui-filter-field {
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-field {
     position: relative; display: block; flex: 1 0 115px; min-width: 115px;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel .ui-filter-field:first-child { flex: 1.5 0 150px; }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel .ui-filter-label {
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-field:first-child { flex: 1.5 0 150px; }
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-label {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel .ui-filter-label::before,
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel .ui-filter-label::after { content: none !important; }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel :is(input, select) {
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-label::before,
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel .ui-filter-label::after { content: none !important; }
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel :is(input, select) {
     width: 100%; min-width: 0; min-height: 32px !important; height: 32px !important;
     padding: 6px 8px !important; font-size: 11px !important; font-weight: 450 !important;
     border: 1px solid var(--ui-line) !important; border-radius: 6px !important;
     background-color: var(--ui-surface) !important;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel select { padding-right: 24px !important; }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel [data-app-filter-reset] {
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel select { padding-right: 24px !important; }
+  body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel [data-app-filter-reset] {
     flex: 0 0 auto; width: auto !important; min-width: 0 !important; max-width: none;
     min-height: 32px !important; height: 32px !important; margin: 0; padding: 5px 9px !important;
     border-radius: 6px !important; font-weight: 500 !important; line-height: 1.25 !important;
     font-size: 11px !important; white-space: nowrap;
   }
   @media (max-width: 600px), (pointer: coarse) {
-    body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel :is(input, select) {
+    body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel :is(input, select) {
       min-height: 36px !important; height: 36px !important; font-size: 16px !important;
     }
-    body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel [data-app-filter-reset] { min-height: 36px !important; height: 36px !important; }
+    body.showtime-refresh:is([data-ui-page="booking-mybookings"], [data-ui-page="transaction-history"]) .app-filter-panel [data-app-filter-reset] { min-height: 36px !important; height: 36px !important; }
   }
 }
 
