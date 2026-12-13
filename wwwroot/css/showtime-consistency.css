@@ -1114,3 +1114,102 @@
     body.showtime-refresh[data-ui-page="home-showtime"] .platform-card { min-height: 66px; }
   }
 }
+
+/* Amaro uses the same compact, theme-aware workspace on customer and admin pages. */
+@media screen {
+  body.showtime-refresh[data-ui-page] [data-amaro-widget] {
+    position: fixed; right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom)); z-index: 1200;
+    font-family: inherit; font-size: 12px;
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-toggle] {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+    padding: 5px 10px 5px 5px; border: 1px solid var(--ui-line); border-radius: 9px;
+    background: var(--ui-surface); color: var(--ui-ink); box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+    font-size: 12px; font-weight: 550;
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-toggle] > span {
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px;
+    font-size: 13px; font-weight: 650; background: var(--ui-soft); color: var(--ui-primary);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-toggle] > strong { display: inline; font-size: 12px; font-weight: 550; }
+  body.showtime-refresh[data-ui-page] :is(.amaro-panel, .admin-amaro-panel) {
+    position: absolute; right: 0; bottom: 50px;
+    display: grid; grid-template-rows: auto auto auto minmax(64px, 1fr) auto;
+    width: min(380px, calc(100vw - 28px)); height: min(520px, calc(100dvh - 90px));
+    max-height: calc(100dvh - 90px); min-height: 0; overflow: hidden;
+    border: 1px solid var(--ui-line); border-radius: 10px;
+    background: var(--ui-surface); color: var(--ui-ink);
+    box-shadow: 0 10px 32px rgb(0 0 0 / 18%);
+  }
+  body.showtime-refresh[data-ui-page] :is(.amaro-panel, .admin-amaro-panel)[hidden] { display: none !important; }
+  body.showtime-refresh[data-ui-page] :is(.amaro-header, .admin-amaro-header) {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; background: var(--ui-soft); color: var(--ui-ink); border-bottom: 1px solid var(--ui-line);
+  }
+  body.showtime-refresh[data-ui-page] :is(.amaro-header, .admin-amaro-header) > div { min-width: 0; }
+  body.showtime-refresh[data-ui-page] :is(.amaro-header, .admin-amaro-header) span {
+    font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0;
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-greeting] {
+    display: block; margin-top: 3px; font-size: 11px; font-weight: 450; line-height: 1.5; color: var(--ui-muted);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-close] {
+    flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; padding: 0;
+    border: 1px solid var(--ui-line); border-radius: 6px; background: var(--ui-surface);
+    color: var(--ui-ink); font-size: 17px; font-weight: 450; line-height: 1;
+  }
+  body.showtime-refresh[data-ui-page] :is([data-amaro-command-deck], [data-amaro-options]) {
+    display: flex; flex-wrap: wrap; align-content: start; gap: 5px; padding: 8px 10px;
+    max-height: 100px; overflow-y: auto; border-color: var(--ui-line);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-options]:empty { display: none; }
+  body.showtime-refresh[data-ui-page] [data-amaro-options] { border-bottom: 1px solid var(--ui-line); }
+  body.showtime-refresh[data-ui-page] :is([data-amaro-command-deck], [data-amaro-options]) button {
+    min-width: 0; min-height: 29px; padding: 5px 8px; border: 1px solid var(--ui-line);
+    border-radius: 6px; background: var(--ui-surface); color: var(--ui-ink);
+    font-size: 11px; font-weight: 500; line-height: 1.4; text-transform: none; letter-spacing: 0;
+    white-space: normal; overflow-wrap: anywhere; transform: none; box-shadow: none;
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-thread] {
+    min-height: 0; overflow-y: auto; padding: 10px; gap: 8px;
+    background: var(--ui-bg); overscroll-behavior: contain;
+  }
+  body.showtime-refresh[data-ui-page] :is(.amaro-message, .admin-amaro-message) {
+    max-width: 92%; padding: 8px 10px; border-radius: 8px; font-size: 12px;
+    font-weight: 450; line-height: 1.5; box-shadow: none; overflow-wrap: anywhere;
+  }
+  body.showtime-refresh[data-ui-page] :is(.amaro-message-reply, .admin-amaro-message-reply) {
+    background: var(--ui-surface); border: 1px solid var(--ui-line); color: var(--ui-ink);
+  }
+  body.showtime-refresh[data-ui-page] :is(.amaro-message-user, .admin-amaro-message-user) {
+    background: var(--ui-soft); border: 1px solid var(--ui-line); color: var(--ui-ink);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-form] {
+    display: flex; align-items: center; gap: 6px; padding: 10px;
+    background: var(--ui-surface); border-top: 1px solid var(--ui-line);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-input] {
+    flex: 1; width: 100%; min-width: 0; min-height: 36px; padding: 7px 9px;
+    border: 1px solid var(--ui-line); border-radius: 6px; font-size: 12px;
+    background: var(--ui-surface); color: var(--ui-ink);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-form] button {
+    flex: 0 0 auto; min-height: 36px; padding: 7px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 550; background: var(--ui-soft); color: var(--ui-primary);
+    border: 1px solid var(--ui-line);
+  }
+  body.showtime-refresh[data-ui-page] [data-amaro-widget] :is(button, input):focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+  body.showtime-refresh[data-ui-page] [data-amaro-widget] button:disabled { opacity: .55; cursor: default; }
+  body.showtime-refresh[data-ui-page].has-seat-selection [data-amaro-widget] { bottom: calc(116px + env(safe-area-inset-bottom)); }
+  @media (max-width: 600px) {
+    body.showtime-refresh[data-ui-page] [data-amaro-input] { font-size: 16px; }
+    body.showtime-refresh[data-ui-page] :is([data-amaro-command-deck], [data-amaro-options]) { max-height: 84px; }
+    body.showtime-refresh[data-ui-page].has-seat-selection :is(.amaro-panel, .admin-amaro-panel) { height: min(440px, calc(100dvh - 190px)); max-height: calc(100dvh - 190px); }
+  }
+}
+
+@media screen {
+  body.showtime-refresh[data-ui-page] [data-amaro-thread] { grid-row: 4; }
+  body.showtime-refresh[data-ui-page] [data-amaro-form] { grid-row: 5; }
+}

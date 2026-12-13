@@ -85,3 +85,20 @@
     });
   }
 })();
+
+// Keep the non-modal assistant keyboard accessible without changing its commands.
+document.querySelectorAll('[data-amaro-widget]').forEach(widget => {
+  const launcher = widget.querySelector('[data-amaro-toggle]');
+  const close = widget.querySelector('[data-amaro-close]');
+  const panel = widget.querySelector('.amaro-panel, .admin-amaro-panel');
+  const input = widget.querySelector('[data-amaro-input]');
+  input?.setAttribute('aria-label', 'Message Amaro');
+  panel?.setAttribute('role', 'region');
+  close?.addEventListener('click', () => launcher?.focus());
+  widget.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel && !panel.hidden) {
+      event.preventDefault();
+      close?.click();
+    }
+  });
+});
