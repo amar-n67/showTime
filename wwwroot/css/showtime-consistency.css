@@ -900,3 +900,16 @@
     margin-top: 0 !important; padding-top: 0 !important;
   }
 }
+
+@media screen {
+  body.showtime-refresh[data-ui-page="wallet-mywallet"] .wallet-page::before,
+  body.showtime-refresh[data-ui-page="wallet-mywallet"] .wallet-header::before {
+    display: none !important;
+  }
+  body.showtime-refresh[data-ui-page="wallet-mywallet"] main#app-main {
+    padding-top: 14px !important;
+  }
+  body.showtime-refresh[data-ui-page="wallet-mywallet"] .wallet-page {
+    margin-top: 0 !important; padding-top: 0 !important;
+  }
+}
