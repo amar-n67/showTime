@@ -617,3 +617,19 @@
     color: var(--ui-primary) !important; background: var(--ui-soft) !important;
   }
 }
+
+/* Transaction columns follow content instead of the legacy 1540px minimum. */
+@media screen {
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-table {
+    table-layout: auto !important; width: max-content !important;
+    min-width: 100% !important; max-width: none !important;
+  }
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-table :is(th, td) {
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    white-space: nowrap !important; overflow-wrap: normal !important; word-break: normal !important;
+  }
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-table .transaction-failure {
+    display: block; max-width: 36ch !important; white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+}
