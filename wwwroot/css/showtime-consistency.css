@@ -840,3 +840,28 @@
     body.showtime-refresh[data-ui-page="profile-myprofile"] .cursor-color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
+
+/* One hover palette in every theme, for native and link-based buttons. */
+@media screen {
+  html[data-theme] body.showtime-refresh[data-ui-page] :is(
+    button, input[type="button"], input[type="submit"], input[type="reset"],
+    [role="button"], a[class*="btn"], a[class*="button"], label[class*="btn"],
+    .admin-nav a, .film-support-dropdown a, .alert-support-options a,
+    .booking-category-tab, .developer-menu-links a, .developer-support-card,
+    .social-link, .admin-page-nav-btn
+  ):hover:not(:disabled):not(.disabled):not([aria-disabled="true"]):not(.locked):not(.booked) {
+    background: #facc15 !important; background-image: none !important;
+    border-color: #ca8a04 !important; color: #1c1917 !important;
+    --bs-btn-hover-bg: #facc15; --bs-btn-hover-border-color: #ca8a04; --bs-btn-hover-color: #1c1917;
+    text-shadow: none !important;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] :is(
+    button, [role="button"], a[class*="btn"], a[class*="button"], label[class*="btn"],
+    .admin-nav a, .film-support-dropdown a, .alert-support-options a,
+    .booking-category-tab, .developer-menu-links a, .developer-support-card,
+    .social-link, .admin-page-nav-btn
+  ):hover:not(:disabled):not(.disabled):not([aria-disabled="true"]):not(.locked):not(.booked)
+    > :is(span, strong, small, i):not([role="tooltip"]):not(.app-info):not(.wallet-info) {
+    color: #1c1917 !important; text-shadow: none !important;
+  }
+}
