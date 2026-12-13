@@ -3893,13 +3893,7 @@ updateDateTime();
         committedTheme = saved;
         window.setAppTheme(saved);
 
-        document.querySelectorAll(".theme-toggle-btn[data-theme-choice]").forEach(button => {
-            const choice = button.dataset.themeChoice;
-            button.addEventListener("mouseenter", () => previewTheme(choice));
-            button.addEventListener("focus", () => previewTheme(choice));
-            button.addEventListener("mouseleave", restoreThemePreview);
-            button.addEventListener("blur", restoreThemePreview);
-        });
+        // Theme changes are committed by click; hovering only highlights the button.
 
         enableThemeDoubleGesture();
     });

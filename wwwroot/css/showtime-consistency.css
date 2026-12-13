@@ -1029,3 +1029,37 @@
     background: var(--ui-soft); color: var(--ui-primary); border-color: var(--ui-primary);
   }
 }
+
+/* Cinema is a visibly distinct night palette, including legacy page surfaces. */
+@media screen {
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] {
+    --ui-bg: #130e18 !important; --ui-surface: #251b2d !important;
+    --ui-ink: #fff2dc !important; --ui-muted: #cbb7cb !important;
+    --ui-line: #58405b !important; --ui-soft: #3c2840 !important;
+    --ui-primary: #f0c36d !important; --ui-primary-hover: #ffe0a3 !important;
+    --ui-hero: linear-gradient(115deg, #432344, #292032 60%, #503326) !important;
+    --ui-sidebar: linear-gradient(180deg, #231327, #352037 65%, #432b26) !important;
+    --ui-sidebar-ink: #f1dae9 !important; --ui-sidebar-active: #60404b !important;
+    --ui-sidebar-active-ink: #ffe2a8 !important;
+    background: radial-gradient(ellipse at top right, #3c203b 0, transparent 55%), #130e18 !important;
+    color: #fff2dc !important;
+  }
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.film-navbar, .admin-topbar) {
+    background: linear-gradient(110deg, #2b192e, #3b2538 65%, #422d26) !important;
+    color: #fff2dc !important; border-color: #896239 !important;
+  }
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.ui-discover-header,
+    .booking-header, .transaction-hero, .wallet-header, .developer-hero, .profile-hero) {
+    background: var(--ui-hero) !important; border: 1px solid #896239 !important;
+    color: #fff2dc !important;
+  }
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.card, .booking-card,
+    .wallet-card:not(.wallet-card-feature), .transaction-stat, .dev-card, .profile-shell,
+    .admin-detail-panel, .dashboard-card, .stat-card, .modal-content) {
+    background: #251b2d !important; border-color: #58405b !important; color: #fff2dc !important;
+  }
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] :is(.film-nav-label, .film-email, .film-brand, .admin-logo) { color: #fff2dc !important; }
+  html[data-theme="cinema"] body.showtime-refresh[data-ui-page] .table thead th {
+    background: #3c2840 !important; color: #f0c36d !important;
+  }
+}

@@ -1261,13 +1261,7 @@ window.addEventListener("beforeprint", updateShowTimePrintMetadata);
         committedTheme = saved;
         window.setAdminTheme(saved);
 
-        document.querySelectorAll("[data-admin-theme]").forEach(button => {
-            const choice = button.dataset.adminTheme;
-            button.addEventListener("mouseenter", () => previewAdminTheme(choice));
-            button.addEventListener("focus", () => previewAdminTheme(choice));
-            button.addEventListener("mouseleave", restoreAdminThemePreview);
-            button.addEventListener("blur", restoreAdminThemePreview);
-        });
+        // Theme changes are committed by click; hovering only highlights the button.
 
         enableThemeDoubleGesture();
 
