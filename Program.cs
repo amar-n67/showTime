@@ -13,12 +13,11 @@ using System.Runtime.InteropServices;
 var builder = WebApplication.CreateBuilder(args);
 
 // Local development and IDE launch settings use port 9090 for the showTime web application.
-const string ApplicationPort =
-"9090";
+var applicationPort = builder.Configuration["PORT"] ?? "9090";
 
 // Kestrel listens on all local network interfaces, while browser links normally use localhost:9090.
 builder.WebHost.UseUrls(
-$"http://0.0.0.0:{ApplicationPort}"
+$"http://0.0.0.0:{applicationPort}"
 );
 
 // Request flow starts here: filters protect sessions, booking steps, and audit logging before MVC actions run.
@@ -126,6 +125,9 @@ async (context, next) =>
 
     await next();
 });
+
+// Hosting health check: no database writes or authenticated user session required.
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 // Default route: opening "/" calls HomeController.Intro and renders Views/Home/Intro.cshtml.
 app.MapControllerRoute(
@@ -245,7 +247,7 @@ Task.Run(()=>
 try
 {
 var url=
-$"http://localhost:{ApplicationPort}";
+$"http://localhost:{applicationPort}";
 
 
 if(

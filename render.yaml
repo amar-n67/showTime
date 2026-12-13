@@ -1,25 +1,19 @@
 services:
   - type: web
-    name: showTime
+    name: showtime
     runtime: docker
     plan: free
     autoDeploy: true
+    healthCheckPath: /health
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
+      # Use a separate cloud database restored from the original, never the source DB.
       - key: DATABASE_URL
-        fromDatabase:
-          name: showTime-db
-          property: connectionString
+        sync: false
       - key: Otp__Email__From
         sync: false
       - key: Otp__Email__Password
         sync: false
       - key: Otp__Sms__Fast2SmsApiKey
         sync: false
-
-databases:
-  - name: showTime-db
-    databaseName: showTime
-    user: showTime
-    plan: free
