@@ -318,7 +318,7 @@
   body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info {
     flex: 0 0 auto; margin-left: 5px !important;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-btn {
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn) {
     display: inline-flex !important; align-items: center; justify-content: center;
     flex: 0 0 20px; width: 20px !important; height: 20px !important;
     min-width: 20px !important; min-height: 20px !important; padding: 0 !important;
@@ -328,10 +328,10 @@
     font-weight: 650 !important; line-height: 1 !important;
     opacity: 1 !important; box-shadow: none !important; cursor: pointer;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-btn:hover {
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn):hover {
     background: #173f32 !important; color: #fff !important; transform: none;
   }
-  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-btn:focus-visible {
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn):focus-visible {
     outline: 2px solid #168f98 !important; outline-offset: 2px;
     background: #173f32 !important; color: #fff !important;
   }
