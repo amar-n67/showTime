@@ -1071,3 +1071,46 @@
   }
   html[data-theme] body.showtime-refresh[data-ui-page] [data-theme-choice="cinema"]:not(:hover) > span { color: #493d4d !important; }
 }
+
+/* Shared compact website cards for both OTT and Music. */
+@media screen {
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-board { display: grid; gap: 10px; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-board-head {
+    padding: 10px 12px !important; border-radius: 8px; box-shadow: none !important;
+    background: var(--ui-surface); gap: 8px;
+  }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-board-head span { font-size: 10px; font-weight: 500; letter-spacing: .02em; margin-bottom: 3px; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-board-head h2 { font-size: 15px !important; margin-bottom: 4px; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-board-head p { font-size: 11px; line-height: 1.5; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-card {
+    grid-template-columns: 32px minmax(0, 1fr) 16px; gap: 8px; min-height: 80px;
+    padding: 10px 12px; border-radius: 8px; box-shadow: none !important;
+    background: var(--ui-surface) !important; color: var(--ui-ink); transform: none !important;
+  }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-card::before { width: 3px; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-mark {
+    width: 32px; height: 32px; border-radius: 6px; font-size: 11px; font-weight: 600; box-shadow: none;
+  }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-copy { gap: 3px; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-copy strong { font-size: 12px; font-weight: 600; line-height: 1.4; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-copy small { font-size: 10px; font-weight: 450; line-height: 1.5; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-open {
+    width: 16px; height: 20px; font-size: 13px; background: transparent; box-shadow: none;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page="home-showtime"] .platform-card:hover {
+    background: #facc15 !important; border-color: #ca8a04 !important; color: #1c1917 !important;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page="home-showtime"] .platform-card:hover :is(.platform-copy small, .platform-open) { color: #1c1917 !important; }
+  body.showtime-refresh[data-ui-page="home-showtime"] .platform-card:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+  @media (max-width: 1100px) {
+    body.showtime-refresh[data-ui-page="home-showtime"] .platform-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 800px) {
+    body.showtime-refresh[data-ui-page="home-showtime"] .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    body.showtime-refresh[data-ui-page="home-showtime"] .platform-grid { grid-template-columns: minmax(0, 1fr); }
+    body.showtime-refresh[data-ui-page="home-showtime"] .platform-card { min-height: 66px; }
+  }
+}
