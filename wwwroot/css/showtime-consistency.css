@@ -977,3 +977,55 @@
   body.showtime-refresh[data-ui-page="transaction-history"] .transaction-hero :is(h1, p),
   body.showtime-refresh[data-ui-page="wallet-mywallet"] .wallet-header :is(h1, p) { color: var(--ui-ink) !important; }
 }
+
+/* Distinct theme palettes shared by public content and admin navigation. */
+@media screen {
+  html[data-theme="white"] body.showtime-refresh {
+    --ui-bg: #f7f8fa; --ui-surface: #ffffff; --ui-ink: #202733; --ui-muted: #606b79;
+    --ui-line: #dde2e8; --ui-soft: #edf3f8; --ui-hero: #eef3f8;
+    --ui-primary: #216b83; --ui-primary-hover: #17536a;
+    --ui-sidebar: #ffffff; --ui-sidebar-ink: #344354; --ui-sidebar-active: #e3eef5;
+    --ui-sidebar-active-ink: #174c64; --app-input-border: #cbd3dd;
+    --app-input-disabled: #edf0f4; --app-input-disabled-text: #687583;
+  }
+  html[data-theme="dark"] body.showtime-refresh {
+    --ui-bg: #111418; --ui-surface: #1b2027; --ui-ink: #edf1f7; --ui-muted: #afbac8;
+    --ui-line: #343d49; --ui-soft: #293541; --ui-hero: #222c37;
+    --ui-primary: #8dcce3; --ui-primary-hover: #b6dfee;
+    --ui-sidebar: #171c22; --ui-sidebar-ink: #c7d1de; --ui-sidebar-active: #2c3e4c;
+    --ui-sidebar-active-ink: #e1f4fc; --app-input-border: #465362;
+    --app-input-disabled: #262d36; --app-input-disabled-text: #a3afbe;
+  }
+  html[data-theme="cinema"] body.showtime-refresh {
+    --ui-bg: #141019; --ui-surface: #231c29; --ui-ink: #fff4e3; --ui-muted: #c7b7c8;
+    --ui-line: #49364b; --ui-soft: #382b3b; --ui-hero: linear-gradient(120deg, #382338, #312638 60%, #49332a);
+    --ui-primary: #edc16e; --ui-primary-hover: #f7d99d; --ui-rose: #ed9bad;
+    --ui-sidebar: linear-gradient(180deg, #201522, #302032 70%, #3c2926);
+    --ui-sidebar-ink: #e4cfe0; --ui-sidebar-active: #513744; --ui-sidebar-active-ink: #ffe0a1;
+    --app-input-border: #62485f; --app-input-disabled: #302634; --app-input-disabled-text: #bfacbd;
+    --app-accent: #edc16e; --admin-gold: #edc16e;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] .admin-sidebar {
+    background: var(--ui-sidebar) !important; color: var(--ui-sidebar-ink) !important;
+    border-right: 1px solid var(--ui-line); box-shadow: none;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] .admin-logo { color: var(--ui-ink); border-color: var(--ui-line); }
+  html[data-theme] body.showtime-refresh[data-ui-page] .admin-nav > :is(a, button.admin-nav-button) {
+    color: var(--ui-sidebar-ink) !important;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] .admin-nav .admin-nav-icon { color: inherit !important; }
+  html[data-theme] body.showtime-refresh[data-ui-page] .admin-nav > a:is(.active, [aria-current="page"]) {
+    background: var(--ui-sidebar-active) !important; color: var(--ui-sidebar-active-ink) !important;
+    border-color: var(--ui-line);
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] .admin-nav > :is(a, button.admin-nav-button):hover {
+    background: #facc15 !important; color: #1c1917 !important; border-color: #ca8a04 !important;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] :is(.theme-toggle-btn, .admin-theme-switcher button) {
+    background: var(--ui-surface); color: var(--ui-ink); border: 1px solid var(--ui-line);
+    font-size: 12px; padding: 6px 9px; border-radius: 6px;
+  }
+  html[data-theme] body.showtime-refresh[data-ui-page] :is(.theme-toggle-btn.active, .admin-theme-switcher button.active) {
+    background: var(--ui-soft); color: var(--ui-primary); border-color: var(--ui-primary);
+  }
+}

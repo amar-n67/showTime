@@ -11,6 +11,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="~/js/showtime-theme.js" asp-append-version="true"></script>
     <style>
 :root {
     --app-bg: #fff7eb;
@@ -2061,14 +2062,10 @@ html[data-theme="system"] .film-nav-icon {
 <script>
 (function () {
     // Theme and cursor settings live in localStorage so public pages, profile pages, and admin pages stay in sync.
-    if (localStorage.getItem("showTimeThemeVersion") !== "3") {
-        localStorage.setItem("showTimeTheme", "cinema");
-        localStorage.setItem("showTimeThemeVersion", "3");
-    }
 
-    const storedTheme = localStorage.getItem("showTimeTheme") || "cinema";
+    const storedTheme = localStorage.getItem("showTimeTheme") || "system";
     const storedCursor = localStorage.getItem("showTimeCursor") || "liquid";
-    document.documentElement.dataset.theme = storedTheme;
+    window.ShowTimeTheme.apply(storedTheme);
     document.documentElement.dataset.themeChoice = storedTheme;
     document.documentElement.dataset.cursorChoice = storedCursor;
     const storedCursorColor = localStorage.getItem("showTimeCursorColor");
@@ -3124,7 +3121,7 @@ z-index:9999;">
             <div class="theme-switcher" aria-label="Theme selector">
                 <button type="button" class="theme-toggle-btn" data-theme-choice="system" onclick="setAppTheme('system')"><span class="theme-icon">◐</span><span>System</span></button>
                 <button type="button" class="theme-toggle-btn" data-theme-choice="dark" onclick="setAppTheme('dark')"><span class="theme-icon">☾</span><span>Dark</span></button>
-                <button type="button" class="theme-toggle-btn" data-theme-choice="white" onclick="setAppTheme('white')"><span class="theme-icon">☀</span><span>White</span></button>
+                <button type="button" class="theme-toggle-btn" data-theme-choice="white" onclick="setAppTheme('white')"><span class="theme-icon">☀</span><span>Light</span></button>
                 <button type="button" class="theme-toggle-btn" data-theme-choice="cinema" onclick="setAppTheme('cinema')"><span class="theme-icon">▣</span><span>Cinema</span></button>
             </div>
 
@@ -3801,7 +3798,7 @@ updateDateTime();
 
 <script>
 (function () {
-    let committedTheme = localStorage.getItem("showTimeTheme") || "cinema";
+    let committedTheme = localStorage.getItem("showTimeTheme") || "system";
 
     function markThemeButton(choice) {
         document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
@@ -3810,9 +3807,9 @@ updateDateTime();
     }
 
     function previewTheme(choice) {
-        const themeChoice = choice || committedTheme || "cinema";
+        const themeChoice = choice || committedTheme || "system";
         document.documentElement.dataset.themeChoice = themeChoice;
-        document.documentElement.dataset.theme = themeChoice;
+        window.ShowTimeTheme.apply(themeChoice);
     }
 
     function restoreThemePreview() {
@@ -3827,7 +3824,7 @@ updateDateTime();
 
     function cycleAppTheme() {
         const themeOrder = ["cinema", "dark", "white", "system"];
-        const currentTheme = localStorage.getItem("showTimeTheme") || committedTheme || "cinema";
+        const currentTheme = localStorage.getItem("showTimeTheme") || committedTheme || "system";
         const currentIndex = themeOrder.indexOf(currentTheme);
         const nextTheme = themeOrder[(currentIndex + 1 + themeOrder.length) % themeOrder.length];
 
@@ -3882,17 +3879,17 @@ updateDateTime();
     }
 
     window.setAppTheme = function (choice) {
-        const themeChoice = choice || "cinema";
+        const themeChoice = choice || "system";
         committedTheme = themeChoice;
         localStorage.setItem("showTimeTheme", themeChoice);
         localStorage.setItem("showTimeThemeVersion", "3");
         document.documentElement.dataset.themeChoice = themeChoice;
-        document.documentElement.dataset.theme = themeChoice;
+        window.ShowTimeTheme.apply(themeChoice);
         markThemeButton(themeChoice);
     };
 
     document.addEventListener("DOMContentLoaded", function () {
-        const saved = localStorage.getItem("showTimeTheme") || "cinema";
+        const saved = localStorage.getItem("showTimeTheme") || "system";
         committedTheme = saved;
         window.setAppTheme(saved);
 
@@ -4999,7 +4996,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (lower === "profile" || lower === "my profile" || lower === "open profile") return "open:/Profile/MyProfile";
         if (lower === "admin" || lower === "dashboard" || lower === "admin dashboard") return "open:/Admin/Dashboard";
         if (lower === "theme dark" || lower === "dark") return "theme:dark";
-        if (lower === "theme white" || lower === "white") return "theme:white";
+        if (lower === "theme light" || lower === "light" || lower === "theme white" || lower === "white") return "theme:white";
         if (lower === "theme cinema" || lower === "cinema") return "theme:cinema";
         if (lower === "theme system" || lower === "system theme") return "theme:system";
         if (lower === "cursor native" || lower === "native cursor") return "cursor:native";
@@ -5079,7 +5076,7 @@ document.addEventListener("DOMContentLoaded", function () {
             renderOptions([
                 { label: "Cinema Theme", command: "theme:cinema" },
                 { label: "Dark Theme", command: "theme:dark" },
-                { label: "White Theme", command: "theme:white" },
+                { label: "Light Theme", command: "theme:white" },
                 { label: "System Theme", command: "theme:system" }
             ]);
             addMessage("Choose a theme option.", "reply");
@@ -5208,7 +5205,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (value.startsWith("theme:")) {
-            const theme = value.split(":")[1] || "cinema";
+            const theme = value.split(":")[1] || "system";
             if (window.setAppTheme) {
                 window.setAppTheme(theme);
             } else if (window.setAdminTheme) {

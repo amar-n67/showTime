@@ -102,14 +102,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="~/js/showtime-theme.js" asp-append-version="true"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>showTime Intro</title>
     <link id="introTabIcon" rel="icon" type="image/png" href="/images/brand/showtime-login-logo-tight.png" />
     <script>
         (function () {
-            const savedTheme = localStorage.getItem("showTimeTheme") || "cinema";
-            document.documentElement.dataset.theme = savedTheme;
+            const savedTheme = localStorage.getItem("showTimeTheme") || "system";
+            window.ShowTimeTheme.apply(savedTheme);
         })();
     </script>
     <style>
@@ -2244,10 +2245,10 @@
             let faviconFrame = 0;
 
             function setIntroTheme(choice) {
-                const theme = choice || "cinema";
+                const theme = choice || "system";
                 localStorage.setItem("showTimeTheme", theme);
                 localStorage.setItem("showTimeThemeVersion", "3");
-                document.documentElement.dataset.theme = theme;
+                window.ShowTimeTheme.apply(theme);
             }
 
             function isThemeGestureTarget(target) {
@@ -2256,7 +2257,7 @@
             }
 
             function cycleIntroTheme() {
-                const currentTheme = localStorage.getItem("showTimeTheme") || "cinema";
+                const currentTheme = localStorage.getItem("showTimeTheme") || "system";
                 const currentIndex = themeOrder.indexOf(currentTheme);
                 const nextTheme = themeOrder[(currentIndex + 1 + themeOrder.length) % themeOrder.length];
 
@@ -2374,7 +2375,7 @@
             updateTabTitle();
             updateTabIcon();
             window.setIntroTheme = setIntroTheme;
-            setIntroTheme(localStorage.getItem("showTimeTheme") || "cinema");
+            setIntroTheme(localStorage.getItem("showTimeTheme") || "system");
             enableThemeDoubleGesture();
             setInterval(updateTabTitle, 1400);
             setInterval(updateTabIcon, 420);
