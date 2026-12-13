@@ -1,3 +1,5 @@
+@inject showTime.Data.ApplicationDbContext AppDb
+@using Microsoft.EntityFrameworkCore
 @{
     // All application pages now use the shared UI, including profile settings.
     var uiController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
@@ -310,11 +312,11 @@
     var normalizedAdminDisplayName = string.IsNullOrWhiteSpace(adminDisplayName)
         ? "User"
         : adminDisplayName.Trim();
-    var supportWhatsAppText = $"Hi showTime Team, I'm {normalizedAdminDisplayName}. I need support. Please help me with my request.";
-    var supportWhatsAppUrl = $"https://wa.me/919651698863?text={Uri.EscapeDataString(supportWhatsAppText)}";
-    var supportEmailSubject = "showTime Support Request";
-    var supportEmailText = $"Hi showTime Team, I'm {normalizedAdminDisplayName}. I need support. Please help me with my request.";
-    var supportEmailUrl = $"mailto:support@showtime.com?subject={Uri.EscapeDataString(supportEmailSubject)}&body={Uri.EscapeDataString(supportEmailText)}";
+    var savedSupportProfile = await AppDb.DeveloperProfiles.AsNoTracking().FirstOrDefaultAsync();
+    var supportContacts = SupportContactLinks.Create(savedSupportProfile, normalizedAdminDisplayName);
+    var supportCallUrl = supportContacts.CallUrl;
+    var supportWhatsAppUrl = supportContacts.WhatsAppUrl;
+    var supportEmailUrl = supportContacts.EmailUrl;
     var adminPrintPageTitle = ViewData["Title"]?.ToString();
     adminPrintPageTitle = string.IsNullOrWhiteSpace(adminPrintPageTitle)
         ? "Admin Panel"
@@ -1332,17 +1334,17 @@ document.addEventListener("DOMContentLoaded", function () {
         supportOptions.setAttribute("aria-label", "Help options");
 
         const callLink = document.createElement("a");
-        callLink.href = "tel:+919651698863";
+        callLink.href = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportCallUrl));
         callLink.innerHTML = window.contactIconSvg("call") + "Call Us";
         callLink.setAttribute("role", "menuitem");
 
         const emailLink = document.createElement("a");
-        emailLink.href = "@supportEmailUrl";
+        emailLink.href = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportEmailUrl));
         emailLink.innerHTML = window.contactIconSvg("mail") + "Email Us";
         emailLink.setAttribute("role", "menuitem");
 
         const whatsappLink = document.createElement("a");
-        whatsappLink.href = "@supportWhatsAppUrl";
+        whatsappLink.href = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportWhatsAppUrl));
         whatsappLink.target = "_blank";
         whatsappLink.rel = "noopener";
         whatsappLink.innerHTML = window.contactIconSvg("whatsapp") + "WhatsApp Us";
@@ -1504,9 +1506,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (value === "support-options") {
             renderOptions([
-                { label: "Call Us", url: "tel:+919651698863" },
-                { label: "Write Us", url: "mailto:support@showtime.com" },
-                { label: "WhatsApp Us", url: "@supportWhatsAppUrl" },
+                { label: "Call Us", url: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportCallUrl)) },
+                { label: "Write Us", url: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportEmailUrl)) },
+                { label: "WhatsApp Us", url: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportWhatsAppUrl)) },
                 { label: "Admin Dashboard", url: "/Admin/Dashboard" },
                 { label: "My Bookings", url: "/Booking/MyBookings" }
             ]);

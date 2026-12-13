@@ -1,3 +1,4 @@
+@using Microsoft.EntityFrameworkCore
 @{
     // All application pages now use the shared UI, including profile settings.
     var uiController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
@@ -2892,11 +2893,11 @@ main,
     var normalizedGlobalSupportDisplayName = string.IsNullOrWhiteSpace(globalSupportDisplayName)
         ? "User"
         : globalSupportDisplayName.Trim();
-    var globalSupportWhatsAppText = $"Hi showTime Team, I'm {normalizedGlobalSupportDisplayName}. I need support. Please help me with my request.";
-    var globalSupportWhatsAppUrl = $"https://wa.me/919651698863?text={Uri.EscapeDataString(globalSupportWhatsAppText)}";
-    var globalSupportEmailSubject = "showTime Support Request";
-    var globalSupportEmailText = $"Hi showTime Team, I'm {normalizedGlobalSupportDisplayName}. I need support. Please help me with my request.";
-    var globalSupportEmailUrl = $"mailto:support@showtime.com?subject={Uri.EscapeDataString(globalSupportEmailSubject)}&body={Uri.EscapeDataString(globalSupportEmailText)}";
+    var savedSupportProfile = await AppDb.DeveloperProfiles.AsNoTracking().FirstOrDefaultAsync();
+    var supportContacts = SupportContactLinks.Create(savedSupportProfile, normalizedGlobalSupportDisplayName);
+    var globalSupportCallUrl = supportContacts.CallUrl;
+    var globalSupportWhatsAppUrl = supportContacts.WhatsAppUrl;
+    var globalSupportEmailUrl = supportContacts.EmailUrl;
     var publicPrintPageTitle = ViewData["Title"]?.ToString();
     publicPrintPageTitle = string.IsNullOrWhiteSpace(publicPrintPageTitle)
         ? "showTime"
@@ -2969,7 +2970,7 @@ main,
                         <span class="film-nav-label">Help</span>
                     </button>
                     <span class="cinema-popup-support-options film-support-dropdown" role="menu" aria-label="Help options">
-                        <a href="tel:+919651698863" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Us</a>
+                        <a href="@globalSupportCallUrl" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Us</a>
                         <a href="@globalSupportEmailUrl" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Us</a>
                         <a href="@globalSupportWhatsAppUrl" target="_blank" rel="noopener" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-4.8A8.5 8.5 0 1 1 7.8 19L3 21Z"/><path d="M9.2 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.4.5c-.1.1-.2.3 0 .5.4.8 1.1 1.5 2.1 2 .3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.4-.9 1.7-.5.3-1.8.6-4.1-.5-3.4-1.6-5.5-4.7-5.7-6.1-.2-1 .3-1.6.7-1.9.2-.2.5-.3.8-.3Z"/></svg>WhatsApp Us</a>
                     </span>
@@ -3042,8 +3043,7 @@ z-index:9999;">
     var normalizedDisplayName = string.IsNullOrWhiteSpace(sessionDisplayName)
         ? "User"
         : sessionDisplayName.Trim();
-    var supportWhatsAppText = $"Hi showTime Team, I'm {normalizedDisplayName}. I need support. Please help me with my request.";
-    var supportWhatsAppUrl = $"https://wa.me/919651698863?text={Uri.EscapeDataString(supportWhatsAppText)}";
+    var supportWhatsAppUrl = globalSupportWhatsAppUrl;
     var sessionInitial = normalizedDisplayName[0].ToString().ToUpperInvariant();
     var sessionProfileImage = Context.Session.GetString("ProfileImage");
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
@@ -3150,8 +3150,8 @@ z-index:9999;">
                                     <span class="film-nav-label">Help</span>
                                 </button>
                                 <div class="film-support-dropdown" role="menu" aria-label="Help options">
-                                    <a href="tel:+919651698863" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Us</a>
-                                    <a href="mailto:support@showtime.com" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Write Us</a>
+                                    <a href="@globalSupportCallUrl" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Us</a>
+                                    <a href="@globalSupportEmailUrl" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Write Us</a>
                                     <a href="@supportWhatsAppUrl" target="_blank" rel="noopener" role="menuitem"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-4.8A8.5 8.5 0 1 1 7.8 19L3 21Z"/><path d="M9.2 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.4.5c-.1.1-.2.3 0 .5.4.8 1.1 1.5 2.1 2 .3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.4-.9 1.7-.5.3-1.8.6-4.1-.5-3.4-1.6-5.5-4.7-5.7-6.1-.2-1 .3-1.6.7-1.9.2-.2.5-.3.8-.3Z"/></svg>WhatsApp Us</a>
                                 </div>
                             </div>
@@ -3370,8 +3370,8 @@ z-index:9999;">
 <footer class="border-top footer text-muted">
 <div class="container">
     &copy; 2026 - showTime v@(currentVersion) · Help:
-    <a href="tel:+919651698863"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Us</a> ·
-    <a href="mailto:support@showtime.com"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Write Us</a> ·
+    <a href="@globalSupportCallUrl"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Us</a> ·
+    <a href="@globalSupportEmailUrl"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Write Us</a> ·
     <a href="@supportWhatsAppUrl" target="_blank" rel="noopener"><svg class="contact-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.4-4.8A8.5 8.5 0 1 1 7.8 19L3 21Z"/><path d="M9.2 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.4.5c-.1.1-.2.3 0 .5.4.8 1.1 1.5 2.1 2 .3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .6-.4 1.4-.9 1.7-.5.3-1.8.6-4.1-.5-3.4-1.6-5.5-4.7-5.7-6.1-.2-1 .3-1.6.7-1.9.2-.2.5-.3.8-.3Z"/></svg>WhatsApp Us</a>
 </div>
 </footer>
@@ -4252,17 +4252,17 @@ document.addEventListener("DOMContentLoaded", function () {
             supportOptions.setAttribute("aria-label", "Help options");
 
             const callLink = document.createElement("a");
-            callLink.href = "tel:+919651698863";
+            callLink.href = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(globalSupportCallUrl));
             callLink.innerHTML = window.contactIconSvg("call") + "Call Us";
             callLink.setAttribute("role", "menuitem");
 
             const emailLink = document.createElement("a");
-            emailLink.href = "@globalSupportEmailUrl";
+            emailLink.href = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(globalSupportEmailUrl));
             emailLink.innerHTML = window.contactIconSvg("mail") + "Email Us";
             emailLink.setAttribute("role", "menuitem");
 
             const whatsappLink = document.createElement("a");
-            whatsappLink.href = "@globalSupportWhatsAppUrl";
+            whatsappLink.href = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(globalSupportWhatsAppUrl));
             whatsappLink.target = "_blank";
             whatsappLink.rel = "noopener";
             whatsappLink.innerHTML = window.contactIconSvg("whatsapp") + "WhatsApp Us";
@@ -5111,9 +5111,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (value === "support-options") {
             renderOptions([
-                { label: "Call Us", url: "tel:+919651698863" },
-                { label: "Write Us", url: "mailto:support@showtime.com" },
-                { label: "WhatsApp Us", url: "@supportWhatsAppUrl" },
+                { label: "Call Us", url: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(globalSupportCallUrl)) },
+                { label: "Write Us", url: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(globalSupportEmailUrl)) },
+                { label: "WhatsApp Us", url: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(supportWhatsAppUrl)) },
                 { label: "My Bookings", url: "/Booking/MyBookings" },
                 { label: "Transactions", url: "/Transaction/History" }
             ]);
