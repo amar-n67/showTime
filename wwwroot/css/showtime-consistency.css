@@ -887,3 +887,16 @@
     margin-top: 0 !important;
   }
 }
+
+@media screen {
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-page::before,
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-hero::before {
+    display: none !important;
+  }
+  body.showtime-refresh[data-ui-page="transaction-history"] main#app-main {
+    padding-top: 14px !important;
+  }
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-page {
+    margin-top: 0 !important; padding-top: 0 !important;
+  }
+}
