@@ -494,3 +494,78 @@
       .admin-nav a, .admin-nav-button, .film-support-dropdown a) { min-height: 40px !important; }
   }
 }
+
+/* Compact popup surfaces; opening, dismissal and confirmation handlers are unchanged. */
+@media screen {
+  body.showtime-refresh[data-ui-page] :is(.cinema-popup-card, .admin-confirm-dialog, .recovery-dialog,
+    .support-details-dialog, .modal-content, #sessionPopup > div) {
+    box-sizing: border-box; border: 1px solid var(--ui-line) !important;
+    border-radius: 10px !important; background: var(--ui-surface) !important;
+    color: var(--ui-ink) !important; box-shadow: 0 12px 36px rgb(0 0 0 / 18%) !important;
+    max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain;
+    font-size: 13px !important; line-height: 1.5 !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.cinema-popup-card, .admin-confirm-dialog, .recovery-dialog, #sessionPopup > div) {
+    width: min(400px, calc(100vw - 24px)) !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-confirm-dialog, .recovery-dialog, .support-details-dialog, #sessionPopup > div) { padding: 16px !important; }
+  body.showtime-refresh[data-ui-page] .support-details-dialog { width: min(680px, calc(100vw - 24px)) !important; }
+  body.showtime-refresh[data-ui-page] .cinema-popup-strip {
+    padding: 8px 12px; font-size: 10px; font-weight: 550; letter-spacing: .02em;
+    background: var(--ui-soft); color: var(--ui-primary);
+  }
+  body.showtime-refresh[data-ui-page] .cinema-popup-body { padding: 16px 16px 12px; text-align: left; }
+  body.showtime-refresh[data-ui-page] :is(.cinema-popup-title, .modal-title,
+    .admin-confirm-dialog h2, .recovery-dialog h2, .support-details-dialog h2, #sessionPopup h4) {
+    margin: 0 0 8px !important; font-size: 16px !important; line-height: 1.35 !important;
+    font-weight: 600 !important; color: var(--ui-ink) !important; text-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.cinema-popup-message, .admin-confirm-dialog p,
+    .recovery-dialog p, .support-details-dialog p, #sessionPopup p) {
+    font-size: 12px !important; font-weight: 450 !important; line-height: 1.5 !important;
+    color: var(--ui-muted) !important; overflow-wrap: anywhere;
+  }
+  body.showtime-refresh[data-ui-page] :is(.cinema-popup-actions, .admin-confirm-actions, .support-details-actions) {
+    display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px !important;
+  }
+  body.showtime-refresh[data-ui-page] .cinema-popup-actions { padding: 0 16px 16px; }
+  body.showtime-refresh[data-ui-page] :is(.cinema-popup-btn, .admin-confirm-actions button,
+    .recovery-dialog .btn, .support-details-dialog .btn, #sessionPopup button, .modal-footer .btn) {
+    width: auto !important; min-width: 0 !important; min-height: 34px !important;
+    padding: 7px 11px !important; border-radius: 7px !important; font-size: 12px !important;
+    font-weight: 550 !important; line-height: 1.4 !important; box-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.support-details-close, .close-trailer, .modal .btn-close) {
+    min-width: 30px; min-height: 30px; padding: 5px !important; font-size: 14px !important;
+    border-radius: 6px !important; box-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.admin-confirm-dialog header, .support-details-head) { gap: 8px; margin-bottom: 12px; }
+  body.showtime-refresh[data-ui-page] .support-details-group { padding: 12px; border-radius: 8px; }
+  body.showtime-refresh[data-ui-page] .support-details-dialog label { font-size: 11px; font-weight: 550; }
+  body.showtime-refresh[data-ui-page] #sessionPopup #countdown { font-size: 24px !important; text-shadow: none !important; }
+  body.showtime-refresh[data-ui-page] .trailer-container {
+    width: min(880px, calc(100vw - 24px)); max-width: calc(100vw - 24px);
+    border-radius: 10px; overflow: hidden;
+  }
+  body.showtime-refresh[data-ui-page] .trailer-container iframe { width: 100%; max-height: 75dvh; }
+  body.showtime-refresh[data-ui-page] :is(.app-info-popover, .wallet-info-popover) {
+    max-width: calc(100vw - 32px); max-height: 50dvh; border-radius: 7px;
+    padding: 9px 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 15%);
+  }
+  @media (max-width: 600px) {
+    body.showtime-refresh[data-ui-page] .support-details-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    body.showtime-refresh[data-ui-page] :is(.cinema-popup-btn, .admin-confirm-actions button,
+      .recovery-dialog .btn, .support-details-dialog .btn, #sessionPopup button, .modal-footer .btn) { min-height: 40px !important; }
+  }
+}
+
+@media screen {
+  body.showtime-refresh[data-ui-page] :is(.location-panel, .film-support-dropdown) {
+    border: 1px solid var(--ui-line); border-radius: 8px !important;
+    background: var(--ui-surface) !important; color: var(--ui-ink) !important;
+    padding: 10px !important; font-size: 12px !important;
+    max-width: calc(100vw - 24px); max-height: 65dvh; overflow-y: auto;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%) !important;
+  }
+  body.showtime-refresh[data-ui-page] .location-panel label { font-size: 11px !important; font-weight: 550 !important; }
+}
