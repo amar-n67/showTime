@@ -962,3 +962,18 @@
     body.showtime-refresh[data-ui-page] .admin-nav > :is(a, button.admin-nav-button) { min-height: 40px !important; }
   }
 }
+
+/* Match the Discover header's soft, theme-aware color treatment. */
+@media screen {
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .booking-header,
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-hero,
+  body.showtime-refresh[data-ui-page="wallet-mywallet"] .wallet-header {
+    background: var(--ui-hero) !important;
+    border: 1px solid var(--ui-line) !important;
+    border-radius: 9px !important; padding: 12px 14px !important;
+    color: var(--ui-ink) !important; box-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .booking-header :is(h1, p),
+  body.showtime-refresh[data-ui-page="transaction-history"] .transaction-hero :is(h1, p),
+  body.showtime-refresh[data-ui-page="wallet-mywallet"] .wallet-header :is(h1, p) { color: var(--ui-ink) !important; }
+}
