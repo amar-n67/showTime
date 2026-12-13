@@ -130,14 +130,6 @@
                      class="booking-category booking-category-@category.Key"
                      data-booking-category="@category.Key"
                      hidden="@(category.Key != "booked")">
-                <div class="booking-category-head">
-                    <div>
-                        <h2>@category.Title</h2>
-                        <p>@category.Note</p>
-                    </div>
-                    <strong>@sectionBookings.Count</strong>
-                </div>
-
                 @if (!sectionBookings.Any())
                 {
                     <div class="booking-category-empty" data-category-empty="@category.Key">No tickets in this category.</div>

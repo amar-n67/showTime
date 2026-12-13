@@ -1,6 +1,14 @@
+@{
+    // Profile screens keep their existing presentation; all other pages use the redesign.
+    var uiController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var uiAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var uiPreserveProfile = (uiController == "Profile" && uiAction == "MyProfile")
+        || (uiController == "Developer" && uiAction == "Profile");
+    var uiPage = $"{uiController}-{uiAction}".ToLowerInvariant();
+}
 @inject showTime.Services.RbacService RbacService
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>@ViewData["Title"] - Admin Panel</title>
 
@@ -287,6 +295,13 @@
             }
         }
     </style>
+@if (!uiPreserveProfile)
+{
+<link rel="stylesheet" href="~/css/showtime-refresh.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/showtime-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/showtime-consistency.css" asp-append-version="true" />
+<script src="~/js/showtime-ui.js" asp-append-version="true" defer></script>
+}
 </head>
 
 @{
@@ -491,8 +506,12 @@
             : 0;
 }
 
-<body data-capture-allowed="@canUseProtectedCapture.ToString().ToLowerInvariant()" data-print-user="@normalizedAdminDisplayName">
+<body class="@(uiPreserveProfile ? "" : "showtime-refresh")" data-ui-page="@uiPage" data-capture-allowed="@canUseProtectedCapture.ToString().ToLowerInvariant()" data-print-user="@normalizedAdminDisplayName">
 
+@if (!uiPreserveProfile)
+{
+<a class="ui-skip-link no-print" href="#app-main">Skip to content</a>
+}
 <div class="capture-protection-overlay no-print" data-capture-protection-overlay aria-hidden="true">
     <div>
         <strong>Protected Screen</strong>
@@ -578,7 +597,7 @@
         <span class="admin-sidebar-toggle-icon" aria-hidden="true">&lsaquo;</span>
     </button>
 
-    <main class="admin-main">
+    <main id="app-main" class="admin-main" tabindex="-1">
 
         <header class="admin-topbar">
 
@@ -616,6 +635,8 @@
                 <button type="button" data-admin-theme="cinema" onclick="setAdminTheme('cinema')">Cinema</button>
             </div>
 
+            @if (!showAdminFilters)
+            {
             <form class="admin-search" role="search" onsubmit="return false;">
                 <label for="adminPageSearch" class="visually-hidden">Search this page</label>
                 <span aria-hidden="true">⌕</span>
@@ -628,6 +649,7 @@
                     ×
                 </button>
             </form>
+            }
         </header>
 
         @if(showAdminFilters)
@@ -638,15 +660,17 @@
                      data-page-filter-target="@adminFilterTarget">
                 <div class="row g-3 align-items-center">
                     <div class="col-md-3">
-                        <input type="text"
+                        <label class="ui-filter-label" for="adminFilterSearch">Search</label>
+                        <input id="adminFilterSearch" type="text"
                                class="form-control rounded-pill"
-                               data-page-filter-search
+                               data-page-filter-search aria-label="Search records"
                                placeholder="Search records">
                     </div>
                     @if(adminStatusOptions.Any())
                     {
                     <div class="col-md-2">
-                        <select class="form-select rounded-pill" data-page-filter-status>
+                        <label class="ui-filter-label" for="adminFilterStatus">Status</label>
+                        <select id="adminFilterStatus" class="form-select rounded-pill" data-page-filter-status aria-label="Filter by status">
                             <option value="">All @adminStatusLabel</option>
                             @foreach(var option in adminStatusOptions)
                             {
@@ -658,7 +682,8 @@
                     @if(adminMethodOptions.Any())
                     {
                     <div class="col-md-2">
-                        <select class="form-select rounded-pill" data-page-filter-method>
+                        <label class="ui-filter-label" for="adminFilterMethod">Payment method</label>
+                        <select id="adminFilterMethod" class="form-select rounded-pill" data-page-filter-method aria-label="Filter by payment method">
                             <option value="">All @adminMethodLabel</option>
                             @foreach(var option in adminMethodOptions)
                             {
@@ -670,7 +695,8 @@
                     @if(adminPriorityOptions.Any())
                     {
                     <div class="col-md-2">
-                        <select class="form-select rounded-pill filter-priority-select" data-page-filter-priority>
+                        <label class="ui-filter-label" for="adminFilterPriority">Priority</label>
+                        <select id="adminFilterPriority" class="form-select rounded-pill filter-priority-select" data-page-filter-priority aria-label="Filter by priority">
                             <option value="">All Color / Priority</option>
                             @foreach(var option in adminPriorityOptions)
                             {
@@ -679,8 +705,11 @@
                         </select>
                     </div>
                     }
+                    @if (adminSortOptions.Any())
+                    {
                     <div class="col-md-2">
-                        <select class="form-select rounded-pill" data-page-filter-sort>
+                        <label class="ui-filter-label" for="adminFilterSort">Sort by</label>
+                        <select id="adminFilterSort" class="form-select rounded-pill" data-page-filter-sort aria-label="Sort records">
                             <option value="">Default Sort</option>
                             @foreach(var option in adminSortOptions)
                             {
@@ -688,6 +717,7 @@
                             }
                         </select>
                     </div>
+                    }
                     <div class="col-md-1 text-end">
                         <button type="button"
                                 class="btn btn-outline-dark rounded-pill w-100"

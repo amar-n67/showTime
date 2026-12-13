@@ -1,0 +1,21 @@
+@{
+    var bookingUiAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var bookingUiStep = bookingUiAction switch
+    {
+        "Details" => 1,
+        "Payment" => 2,
+        "Confirmation" => 3,
+        _ => 0
+    };
+    var bookingUiLabels = new[] { "Select seats", "Review booking", "Payment", "Your ticket" };
+}
+<ol class="ui-booking-progress no-print" aria-label="Booking progress">
+    @for (var step = 0; step < bookingUiLabels.Length; step++)
+    {
+        <li class="@(step < bookingUiStep ? "complete" : step == bookingUiStep ? "current" : "")"
+            aria-current="@(step == bookingUiStep ? "step" : null)">
+            <span aria-hidden="true">@(step + 1)</span>
+            <strong>@bookingUiLabels[step]</strong>
+        </li>
+    }
+</ol>

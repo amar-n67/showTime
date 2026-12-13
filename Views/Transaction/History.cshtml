@@ -81,7 +81,11 @@
                     @foreach (var item in Model)
                     {
                         <tr data-filter-status="@item.TransactionStatus"
-                            data-filter-method="@item.PaymentMethod">
+                            data-filter-method="@item.PaymentMethod"
+                            data-sort-amount="@((item.TransactionAmount ?? 0).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))"
+                            data-sort-status="@item.TransactionStatus"
+                            data-sort-booked="@item.BookingCreatedAt.ToString("yyyyMMddHHmmss")"
+                            data-sort-showtime="@((item.CompletedAt ?? item.BookingCreatedAt).ToString("yyyyMMddHHmmss"))">
                             <td>
                                 <strong>@item.BookingRef</strong>
                             </td>

@@ -1,0 +1,535 @@
+/* Page-specific visual layouts based on the hosted showTime demo.
+   These rules never run on the preserved profile screens and never affect print. */
+@media screen {
+  body.showtime-refresh {
+    --ui-radius: 16px;
+    --ui-page-gap: 22px;
+    font-size: 15px;
+  }
+  body.showtime-refresh :is(h1, h2, h3) { font-weight: 650 !important; }
+  .showtime-refresh :is(.btn, .pay-btn, .cancel-btn, .next-btn) { border-radius: 10px !important; padding: 10px 16px; }
+  .showtime-refresh :is(.card, .panel, .admin-detail-panel, .dashboard-card,
+    .stat-card, .booking-card, .wallet-card, .transaction-stat, .payment-card,
+    .auth-card, .signup-card, .dev-card, .news-channel, .news-feature) {
+    border-radius: var(--ui-radius) !important;
+    border: 1px solid var(--ui-line) !important;
+    background: var(--ui-surface) !important;
+    color: var(--ui-ink) !important;
+    box-shadow: 0 3px 12px rgb(20 56 43 / 3%) !important;
+  }
+  .showtime-refresh :is(.booking-hero, .booking-header, .transaction-hero,
+    .transaction-detail-hero, .wallet-header, .payment-header, .news-hero,
+    .admin-page-header, .signup-header) {
+    border: 0 !important; background: transparent !important;
+    padding: 0 0 18px !important; margin-bottom: 18px !important;
+    border-bottom: 1px solid var(--ui-line) !important;
+    border-radius: 0 !important;
+  }
+  .showtime-refresh :is(.booking-hero, .booking-header, .transaction-hero,
+    .wallet-header, .payment-header, .news-hero, .admin-page-header) :is(h1, h2) {
+    margin: 5px 0 !important; font-size: 24px !important;
+  }
+
+  /* Discover: the demo's vertical poster cards and category chips. */
+  .showtime-refresh .ui-discover-header {
+    padding: 22px 26px; margin-bottom: 20px; min-height: 0;
+    border-radius: 18px; background: var(--ui-hero);
+  }
+  .showtime-refresh .ui-discover-header h1 { font-size: 28px !important; }
+  .showtime-refresh .ui-category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .showtime-refresh .ui-category-tab {
+    padding: 8px 16px; border: 1px solid var(--ui-line);
+    border-radius: 24px; background: var(--ui-surface); color: var(--ui-muted);
+    font-size: 13px; min-height: 38px;
+  }
+  .showtime-refresh .ui-category-tab.active { background: #173f36; border-color: #173f36; color: white; }
+  .showtime-refresh .showtime-controls {
+    border-radius: 14px !important; padding: 16px !important; gap: 12px !important;
+  }
+  .showtime-refresh .schedule-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .showtime-refresh .show-card { border-radius: 16px !important; overflow: hidden; }
+  .showtime-refresh .show-card .card-body {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 150px auto 1fr auto !important;
+    padding: 0 !important; gap: 0 !important; height: 100%;
+  }
+  .showtime-refresh .show-card .image-strip {
+    grid-column: 1 !important; grid-row: 1 !important; width: 100% !important;
+    height: 150px !important; border-radius: 0 !important; margin: 0 !important;
+  }
+  .showtime-refresh .show-card .movie-title {
+    grid-column: 1 !important; grid-row: 2 !important;
+    padding: 12px 12px 5px !important; margin: 0 !important;
+    font-size: 15px !important; display: block !important;
+    overflow: visible !important; -webkit-line-clamp: unset;
+  }
+  .showtime-refresh .show-card .movie-details {
+    grid-column: 1 !important; grid-row: 3 !important;
+    padding: 0 12px 10px !important; gap: 4px !important;
+  }
+  .showtime-refresh .show-card :is(.detail-row, .venue-row) { font-size: 12px !important; font-weight: 450 !important; border: 0 !important; padding: 0 !important; }
+  .showtime-refresh .show-card .card-actions {
+    grid-column: 1 !important; grid-row: 4 !important;
+    width: calc(100% - 24px) !important; min-width: 0;
+    margin: 0 12px !important; padding: 10px 0 12px !important;
+  }
+  .showtime-refresh .show-card .card-actions .btn { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; min-height: 34px !important; padding: 7px 9px !important; font-size: 12px !important; }
+
+  /* Booking progress is informational; it never changes navigation or actions. */
+  .showtime-refresh .ui-booking-progress {
+    display: flex; align-items: center; list-style: none; gap: 12px;
+    padding: 14px 18px; margin: 0 0 22px;
+    border: 1px solid var(--ui-line); border-radius: 14px;
+    background: var(--ui-surface);
+  }
+  .showtime-refresh .ui-booking-progress li { display: flex; align-items: center; gap: 8px; flex: 1; color: var(--ui-muted); font-size: 12px; }
+  .showtime-refresh .ui-booking-progress li > span { display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: var(--ui-bg); border: 1px solid var(--ui-line); }
+  .showtime-refresh .ui-booking-progress strong { font-weight: 550; }
+  .showtime-refresh .ui-booking-progress :is(.current, .complete) { color: var(--ui-primary); }
+  .showtime-refresh .ui-booking-progress .current > span { color: var(--ui-surface); background: var(--ui-primary); border-color: var(--ui-primary); }
+
+  /* Seats: flat, legible controls with every original category/state retained. */
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-page { max-width: 1100px; margin: auto; }
+  .showtime-refresh[data-ui-page="booking-seats"] .show-dates { gap: 8px; margin-bottom: 20px; overflow-x: auto; }
+  .showtime-refresh[data-ui-page="booking-seats"] .date-chip { border: 1px solid var(--ui-line) !important; border-radius: 10px !important; padding: 9px 14px !important; background: var(--ui-surface) !important; color: var(--ui-ink) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .date-chip.active { background: var(--ui-soft) !important; border-color: var(--ui-primary) !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-board { padding: 22px 18px !important; background: var(--ui-surface) !important; border: 1px solid var(--ui-line) !important; border-radius: 16px !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-row { gap: 7px !important; padding: 5px 0 !important; background: transparent !important; min-width: max-content; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-gap { width: 24px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .row-label { width: 24px !important; font-size: 13px !important; color: var(--ui-muted) !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn {
+    width: 46px !important; height: 48px !important; min-width: 46px; flex-shrink: 0;
+    border: 1px solid #a7c8b8 !important; border-radius: 8px !important;
+    background: var(--ui-surface) !important; color: var(--ui-ink) !important;
+    filter: none !important; transform: none !important; animation: none !important;
+    box-shadow: none !important; padding: 5px 2px !important;
+  }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn::after { content: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn :is(.chair-back, .chair-arm, .chair-cushion, .chair-base) { display: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-name { color: inherit !important; font-size: 12px !important; text-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-price { color: inherit !important; font-size: 10px !important; text-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.gold { border-color: #bc8a32 !important; background: #fff8e9 !important; color: #795711 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.premium { border-color: #8e73b3 !important; background: #f5effc !important; color: #67438e !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.selected { border-color: #117c6a !important; background: #117c6a !important; color: white !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.booked { background: #e5eae7 !important; border-color: #d2d9d5 !important; color: #6a7770 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.locked { background: #6d28d9 !important; border-color: #5b21b6 !important; color: #ffffff !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 14px !important; border: 0 !important; background: transparent !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box { border-radius: 4px !important; background: var(--ui-surface); border: 1px solid #a7c8b8; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box { filter: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line.has-trailer { width: min(100%, 560px) !important; height: 200px !important; min-height: 0 !important; margin: 16px auto 22px !important; border-radius: 12px !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box.selected { background: #117c6a !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box.booked { background: #e5eae7 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box.locked { background: #6d28d9 !important; border-color: #5b21b6 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box.gold { background: #fff8e9 !important; border-color: #bc8a32; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box.premium { background: #f5effc !important; border-color: #8e73b3; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-summary { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr); gap: 18px; margin-top: 20px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] :is(.ticket-header, .ticket-body, .ticket-footer, .receipt-total) { background: transparent !important; color: var(--ui-ink) !important; border-color: var(--ui-line) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] :is(.ticket-cut-left, .ticket-cut-right) { display: none; }
+
+  /* Review and payment: clear amount, method choice, details, then action. */
+  .showtime-refresh[data-ui-page="booking-details"] .booking-container { max-width: 1000px; padding: 0 !important; margin: auto; }
+  .showtime-refresh[data-ui-page="booking-details"] .booking-card { padding: 24px !important; }
+  .showtime-refresh[data-ui-page="booking-details"] :is(.info-box, .wallet-panel, .coupon-panel, .payment-summary) { background: var(--ui-bg) !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; padding: 16px !important; }
+  .showtime-refresh[data-ui-page="booking-details"] :is(.value, .booking-submeta) { font-size: 14px !important; color: var(--ui-ink) !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-container {
+    max-width: 720px; width: 100%; margin: auto; padding: 0 !important;
+    min-height: 0 !important;
+    --payment-page-text: var(--ui-ink); --payment-muted: var(--ui-muted);
+    --payment-card-bg: var(--ui-surface); --payment-soft-bg: var(--ui-bg);
+    --payment-border: var(--ui-line); --payment-primary: var(--ui-primary);
+  }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-card {
+    display: block !important; width: 100%; padding: 22px !important;
+    overflow: visible !important; animation: none !important;
+  }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-card > * {
+    min-width: 0; max-width: 100%; grid-column: auto !important; grid-row: auto !important;
+  }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-card > .payment-header {
+    display: flex; flex-direction: row !important; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin: 0 0 16px !important; padding: 0 0 14px !important;
+  }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-card > .payment-deadline {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin: 0 0 14px !important; padding: 10px 14px !important;
+    border: 1px solid var(--ui-line) !important; border-radius: 10px !important;
+    background: var(--ui-bg) !important; box-shadow: none !important;
+  }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-card > .amount-box {
+    display: block !important; margin: 0 0 18px !important; padding: 14px 16px !important;
+    border: 1px solid var(--ui-line) !important; border-radius: 10px !important;
+    background: var(--ui-soft) !important; box-shadow: none !important; text-align: left !important;
+  }
+  .showtime-refresh[data-ui-page="booking-payment"] .amount { font-size: 26px !important; color: var(--ui-primary) !important; text-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .amount-box .step-title { justify-content: flex-start !important; margin-bottom: 8px !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-step { margin: 0 0 18px !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .step-title { margin-bottom: 10px !important; font-size: 14px !important; color: var(--ui-ink) !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-option { display: flex; align-items: center; justify-content: center; gap: 6px !important; min-height: 42px !important; padding: 8px !important; border: 1px solid var(--ui-line) !important; border-radius: 8px !important; background: var(--ui-surface) !important; color: var(--ui-ink) !important; box-shadow: none !important; transform: none !important; font-size: 12px !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-option:has(input:checked) { border-color: var(--ui-primary) !important; background: var(--ui-soft) !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-option input { accent-color: #117c6a; flex-shrink: 0; }
+  .showtime-refresh[data-ui-page="booking-payment"] .method-details { padding: 14px !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; background: var(--ui-bg) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .field-grid > .full,
+  .showtime-refresh[data-ui-page="booking-payment"] .real-card-stage { grid-column: 1 / -1 !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .real-card-stage { max-width: 100%; }
+  .showtime-refresh[data-ui-page="booking-payment"] .deadline-clock { width: 52px !important; min-width: 52px !important; max-width: 52px !important; height: 52px !important; min-height: 52px !important; max-height: 52px !important; aspect-ratio: 1; flex-shrink: 0; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-reference { min-width: 0; padding: 6px 10px !important; border-radius: 8px !important; font-size: 12px !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .clock-time { font-size: 10px !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .payment-deadline strong { font-size: 13px !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .qr-frame { border: 1px solid var(--ui-line) !important; border-radius: 12px !important; padding: 12px !important; background: white !important; box-shadow: none !important; animation: none !important; }
+  .showtime-refresh[data-ui-page="booking-payment"] .action-buttons { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) !important; gap: 10px !important; padding-top: 14px !important; border-top: 1px solid var(--ui-line); }
+  .showtime-refresh[data-ui-page="booking-payment"] .action-buttons > button { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+
+  /* Booking history and tickets. QR codes and ticket actions stay intact. */
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-card { padding: 20px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] :is(.booking-main, .booking-meta, .booking-top, .booking-actions) { background: transparent !important; border-color: var(--ui-line) !important; box-shadow: none !important; color: var(--ui-ink) !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-tab { padding: 8px 14px !important; border-radius: 24px !important; border: 1px solid var(--ui-line) !important; background: var(--ui-surface) !important; color: var(--ui-muted) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-tab.active { background: var(--ui-soft) !important; color: var(--ui-primary) !important; border-color: var(--ui-primary) !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-wrapper { min-height: 0 !important; padding: 0 0 24px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket { width: min(100%, 1000px) !important; border: 1px solid var(--ui-line) !important; border-radius: 18px !important; background: var(--ui-surface) !important; box-shadow: none !important; color: var(--ui-ink) !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.left, .right) { padding: 24px !important; background: var(--ui-surface) !important; color: var(--ui-ink) !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .right { border-left: 1px dashed var(--ui-line); }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .header { background: var(--ui-soft) !important; color: var(--ui-primary) !important; padding: 12px 16px !important; border-radius: 10px !important; font-size: 16px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.ticket, .right)::before,
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.ticket, .right)::after { content: none !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .poster { width: 100px !important; height: 145px !important; border-radius: 10px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.download-btn, .my-bookings-btn, .home-btn),
+  .showtime-refresh .ticket-action { border: 1px solid var(--ui-line) !important; border-radius: 10px !important; padding: 10px 14px !important; font-size: 13px !important; background: var(--ui-soft) !important; color: var(--ui-primary) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page^="booking-mobile"] :is(.ticket, .payment-card) { max-width: 560px; width: 100%; margin: 20px auto; border-radius: 18px !important; border: 1px solid var(--ui-line) !important; background: var(--ui-surface) !important; box-shadow: none !important; color: var(--ui-ink) !important; }
+  .showtime-refresh[data-ui-page^="booking-mobile"] :is(.header, .body, .content, .ticket-stub) { padding: 18px !important; background: var(--ui-surface) !important; color: var(--ui-ink) !important; }
+
+  /* Wallet, transactions and details mirror the demo's panels and ledger. */
+  .showtime-refresh[data-ui-page^="wallet-"] .wallet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px !important; }
+  .showtime-refresh[data-ui-page^="wallet-"] .wallet-card { padding: 22px !important; }
+  .showtime-refresh[data-ui-page^="wallet-"] .wallet-card-feature { background: #173f36 !important; border-color: #173f36 !important; color: white !important; }
+  .showtime-refresh[data-ui-page^="wallet-"] .wallet-card-feature :is(strong, span) { color: white !important; }
+  .showtime-refresh[data-ui-page^="transaction-"] .transaction-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px !important; margin-bottom: 22px; }
+  .showtime-refresh[data-ui-page^="transaction-"] :is(.transaction-stat, .transaction-detail-panel) { padding: 22px !important; border-radius: 16px !important; }
+  .showtime-refresh[data-ui-page^="transaction-"] .transaction-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+  .showtime-refresh[data-ui-page^="transaction-"] :is(.transaction-table-wrap, .transaction-table) { border-radius: 14px !important; background: var(--ui-surface) !important; }
+  .showtime-refresh[data-ui-page^="transaction-"] .transaction-table :is(th, td) { padding: 15px 16px !important; }
+
+  /* All admin pages share the same cards, filters, editor panels and tables. */
+  .showtime-refresh[data-ui-page^="admin-"] .admin-main { padding-top: 22px; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.admin-page, .admin-dashboard) { max-width: 1500px; margin: auto; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.dashboard-grid, .stats-grid) { gap: 18px !important; margin: 20px 0 !important; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.dashboard-card, .stat-card, .admin-detail-panel) { padding: 22px !important; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.table-wrapper, [data-page-filter]) { border-radius: 14px !important; padding: 16px; background: var(--ui-surface) !important; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.view-btn, .edit-btn, .admin-back-btn, .admin-action-btn, .admin-icon-btn) { border-radius: 9px !important; box-shadow: none !important; font-size: 13px !important; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.dashboard-card, .stat-card)::before { content: none !important; }
+  .showtime-refresh[data-ui-page^="admin-"] :is(.table, .admin-table) :is(th, td) { padding: 13px 14px !important; }
+
+  /* Authentication, schedules, news and the remaining content pages. */
+  .showtime-refresh[data-ui-page^="auth-"] :is(.auth-card, .signup-card, .auth-mini) { padding: 24px !important; border-radius: 18px !important; }
+  .showtime-refresh[data-ui-page^="auth-"] .auth-hero { background: var(--ui-hero) !important; border: 1px solid var(--ui-line) !important; border-radius: 18px !important; }
+  .showtime-refresh[data-ui-page="home-news"] :is(.news-feature, .news-channel, .news-schedule) { border: 1px solid var(--ui-line) !important; border-radius: 14px !important; padding: 18px !important; background: var(--ui-surface) !important; color: var(--ui-ink) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="home-news"] .news-controls { padding: 16px; gap: 12px; border-radius: 14px !important; border: 1px solid var(--ui-line); background: var(--ui-surface) !important; }
+  .showtime-refresh[data-ui-page="home-news"] :is(.news-play-button, .news-reset-button, .news-home-button) { border-radius: 9px !important; background: var(--ui-soft) !important; color: var(--ui-primary) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="home-showdates"] .date-card,
+  .showtime-refresh[data-ui-page="home-showtimes"] :is(.time-card, .show-time, .time-slot) { border: 1px solid var(--ui-line) !important; border-radius: 12px !important; background: var(--ui-surface) !important; padding: 18px !important; color: var(--ui-primary) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page^="schedule-"] form { max-width: 900px; margin: auto; padding: 24px; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-surface); }
+
+  /* A compact form card, without the old nested desktop column minimums. */
+  .showtime-refresh[data-ui-page="auth-login"] .auth-stage { padding: 12px 0 24px !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-shell { display: block !important; width: 100% !important; max-width: 440px !important; margin: 0 auto !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-hero { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; min-height: 0 !important; width: 100% !important; padding: 24px !important; gap: 16px !important; background: var(--ui-surface) !important; transform: none !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-copy-panel { height: auto !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-copy-panel > :not(.auth-brand-row),
+  .showtime-refresh[data-ui-page="auth-login"] :is(.auth-device-note, .auth-progress, .auth-dots) { display: none !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-brand-row { margin: 0 !important; padding: 0 !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-brand { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 18px !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-brand img { width: 36px !important; height: 36px !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-card { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-card-head h2 { font-size: 22px !important; line-height: 1.3 !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-card-head p { font-size: 13px !important; margin: 6px 0 0 !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-field { margin-bottom: 14px !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-main-btn { min-height: 40px !important; height: auto !important; padding: 9px 14px !important; background: var(--ui-primary) !important; color: var(--ui-surface) !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-login-links { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px !important; font-size: 12px !important; white-space: normal !important; margin-top: 14px !important; }
+  .showtime-refresh[data-ui-page="auth-login"] .auth-close-btn { min-height: 32px !important; width: auto !important; align-self: center; padding: 6px 10px !important; margin-top: 14px !important; font-size: 12px !important; }
+
+  /* Standard controls stay compact; icon controls and seats have separate sizes. */
+  .showtime-refresh :is(.btn, .pay-btn, .cancel-btn, .next-btn, .download-btn,
+    .my-bookings-btn, .home-btn, .view-btn, .edit-btn, .wallet-action,
+    .saved-detail-btn, .ticket-action, .news-play-button) {
+    min-height: 36px !important; height: auto !important; padding: 8px 12px !important;
+    border-radius: 8px !important; font-size: 13px !important;
+    line-height: 1.4 !important; font-weight: 600 !important;
+    max-width: 100%; white-space: normal; overflow-wrap: anywhere;
+  }
+  .showtime-refresh :is(.btn-sm, .view-btn, .edit-btn) { min-height: 30px !important; padding: 5px 9px !important; font-size: 12px !important; }
+  .showtime-refresh .password-toggle { min-width: 40px; width: 40px; flex: 0 0 40px; padding: 8px !important; }
+  .showtime-refresh :is(.app-info-btn, .wallet-info-btn) { width: 18px !important; height: 18px !important; min-height: 18px !important; padding: 0 !important; }
+  .showtime-refresh .showtime-controls input,
+  .showtime-refresh .showtime-controls select { font-weight: 450 !important; }
+  .showtime-refresh .ui-discover-header { padding: 16px 20px; }
+  .showtime-refresh .ui-discover-header h1 { font-size: 24px !important; }
+
+  @media (max-width: 1100px) {
+    .showtime-refresh .schedule-board { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 820px) {
+    .showtime-refresh .schedule-board { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 700px) {
+    .showtime-refresh .ui-discover-header { padding: 18px; border-radius: 14px; }
+    .showtime-refresh .ui-discover-header h1 { font-size: 23px !important; }
+    .showtime-refresh .ui-booking-progress { gap: 6px; padding: 12px; }
+    .showtime-refresh .ui-booking-progress li { flex-direction: column; gap: 5px; text-align: center; font-size: 10px; }
+    .showtime-refresh[data-ui-page="booking-seats"] .booking-summary,
+    .showtime-refresh[data-ui-page="booking-mybookings"] .booking-grid,
+    .showtime-refresh[data-ui-page="booking-confirmation"] .ticket,
+    .showtime-refresh[data-ui-page^="transaction-"] .transaction-detail-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .showtime-refresh[data-ui-page="booking-confirmation"] .right { border-left: 0; border-top: 1px dashed var(--ui-line); }
+    .showtime-refresh[data-ui-page="booking-payment"] .payment-grid,
+    .showtime-refresh[data-ui-page^="wallet-"] .wallet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .showtime-refresh[data-ui-page="booking-payment"] .payment-card,
+    .showtime-refresh[data-ui-page="booking-details"] .booking-card { padding: 16px !important; }
+    .showtime-refresh[data-ui-page^="transaction-"] .transaction-stats { gap: 10px !important; }
+    .showtime-refresh[data-ui-page^="transaction-"] .transaction-stat { padding: 14px !important; }
+  }
+  @media (max-width: 480px) {
+    .showtime-refresh .schedule-board { grid-template-columns: minmax(0, 1fr) !important; }
+    .showtime-refresh .ui-category-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .showtime-refresh .ui-category-tab { flex-shrink: 0; }
+    .showtime-refresh .show-card .image-strip { height: 150px !important; width: 100% !important; }
+    .showtime-refresh .show-card .card-body { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 150px auto 1fr auto !important; padding: 0 !important; gap: 0 !important; }
+    .showtime-refresh[data-ui-page^="transaction-"] .transaction-stats { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (max-width: 480px) {
+    .showtime-refresh[data-ui-page="auth-login"] .auth-hero { padding: 18px !important; }
+    .showtime-refresh[data-ui-page="booking-payment"] .field-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .showtime-refresh :is(.btn, .pay-btn, .cancel-btn, .next-btn, .ticket-action, .saved-detail-btn) { min-height: 42px !important; }
+    .showtime-refresh :is(.btn-sm, .view-btn, .edit-btn) { min-height: 36px !important; }
+  }
+  /* Keep only one visible type control and one search per context. */
+  .showtime-refresh .showtime-controls { grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(110px, 1fr)) auto !important; }
+  .showtime-refresh .ui-filter-label { display: block; margin: 0 0 5px; font-size: 12px; color: var(--ui-muted); font-weight: 550; }
+  .showtime-refresh .app-filter-panel { display: grid !important; grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(120px, 1fr)) auto; align-items: end; gap: 10px !important; }
+  .showtime-refresh .ui-filter-field { min-width: 0; }
+  .showtime-refresh .ui-filter-field :is(input, select) { width: 100% !important; margin: 0 !important; }
+  .showtime-refresh .admin-filter-panel > .row { display: flex; align-items: end !important; gap: 10px; margin: 0 !important; }
+  .showtime-refresh .admin-filter-panel > .row > div { flex: 1 1 130px; width: auto !important; margin: 0 !important; padding: 0 !important; }
+  .showtime-refresh .admin-filter-panel > .row > div:first-child { flex: 2 1 190px; }
+  .showtime-refresh .admin-filter-panel > .row > div:last-child { flex: 0 0 auto; }
+  .showtime-refresh :is([data-app-filter-reset], [data-page-filter-reset], .showtime-clear-btn, .news-reset-button, .news-home-button, .location-current-btn, .location-reset-btn) { display: inline-flex; align-items: center; justify-content: center; min-height: 38px !important; height: auto !important; padding: 8px 12px !important; border: 1px solid var(--ui-line) !important; border-radius: 8px !important; background: var(--ui-soft) !important; color: var(--ui-primary) !important; font-size: 13px !important; font-weight: 600 !important; line-height: 1.4; white-space: nowrap; box-shadow: none !important; }
+  .showtime-refresh .showtime-filter-toggle { min-height: 38px !important; padding: 8px 10px !important; border-radius: 8px !important; }
+
+  /* The total gets its own line so the three ticket actions never compete with it. */
+  .showtime-refresh[data-ui-page="booking-confirmation"] .bottom { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; align-items: stretch !important; margin-top: 20px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-action-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-action-row > :is(a, button) { display: inline-flex; align-items: center; justify-content: center; width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 38px !important; padding: 8px 6px !important; font-size: 12px !important; line-height: 1.4 !important; white-space: normal !important; transform: none !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .movie-section { display: flex; gap: 16px !important; min-width: 0; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .movie-info { min-width: 0; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .data-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; padding: 12px 0 !important; border-color: var(--ui-line) !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .data-row > * { min-width: 0; overflow-wrap: anywhere; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.qr-frame, .info-card) { max-width: 100%; box-shadow: none !important; animation: none !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .qr-frame img { max-width: 100%; object-fit: contain; }
+  .showtime-refresh[data-ui-page^="booking-mobile"] .ticket-actions { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px !important; }
+  .showtime-refresh[data-ui-page^="booking-mobile"] .ticket-actions > * { min-width: 0 !important; width: 100% !important; max-width: none !important; font-size: 12px !important; }
+
+  @media (max-width: 1000px) {
+    .showtime-refresh .showtime-controls { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .showtime-refresh .app-filter-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .showtime-refresh .app-filter-panel > .ui-filter-field:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 820px) {
+    .showtime-refresh .showtime-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 480px) {
+    .showtime-refresh .app-filter-panel { grid-template-columns: minmax(0, 1fr); }
+    .showtime-refresh .admin-filter-panel > .row > div { flex: 1 1 calc(50% - 10px); }
+    .showtime-refresh .admin-filter-panel > .row > div:first-child { flex-basis: 100%; }
+    .showtime-refresh[data-ui-page="booking-payment"] .payment-card { padding: 16px !important; }
+    .showtime-refresh[data-ui-page="booking-payment"] .payment-option { min-height: 42px !important; }
+    .showtime-refresh[data-ui-page="booking-confirmation"] :is(.left, .right) { padding: 16px !important; }
+    .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-action-row > :is(a, button) { min-height: 42px !important; }
+    .showtime-refresh[data-ui-page="booking-confirmation"] .poster { width: 70px !important; height: 100px !important; flex-shrink: 0; }
+  }
+  /* Compact ticket and identity-card history; all data/actions remain present. */
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ui-booking-progress { max-width: 780px; margin-left: auto; margin-right: auto; padding: 10px 12px; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-wrapper { padding: 0 0 18px !important; align-items: flex-start !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket { width: min(100%, 780px) !important; grid-template-columns: minmax(0, 1.55fr) minmax(210px, 1fr) !important; border-radius: 14px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.left, .right) { padding: 16px !important; min-width: 0; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .header { padding: 8px 10px !important; font-size: 12px !important; letter-spacing: .06em !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .movie-section { align-items: center; gap: 12px !important; margin: 14px 0 !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .poster { width: 64px !important; height: 92px !important; flex: 0 0 64px; border-radius: 7px !important; box-shadow: none !important; object-fit: cover; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .movie-info { text-align: left !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .movie-info h1 { font-size: 16px !important; font-weight: 650 !important; line-height: 1.3 !important; margin: 0 0 5px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .movie-info p { font-size: 12px !important; line-height: 1.45 !important; margin: 3px 0 !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-line { margin: 12px 0 !important; border-width: 1px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .data-row { padding: 8px 0 !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] :is(.data-row .label, .data-row .value, .bottom .label) { font-size: 12px !important; line-height: 1.45 !important; font-weight: 500 !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .bottom { margin-top: 12px !important; gap: 12px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .total { font-size: 21px !important; color: var(--ui-primary) !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .right { display: flex; flex-direction: column; gap: 10px; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .info-card { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px !important; padding: 9px 10px !important; margin: 0 !important; border-radius: 8px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .info-card .icon { font-size: 16px !important; width: 20px !important; height: auto !important; background: transparent !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .side-label { font-size: 10px !important; margin-bottom: 3px !important; letter-spacing: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .side-value { font-size: 12px !important; line-height: 1.4 !important; font-weight: 550 !important; overflow-wrap: anywhere; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .qr { margin: 4px 0 0 !important; gap: 6px !important; padding: 10px !important; min-height: 0 !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; background: var(--ui-bg) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .qr-frame { padding: 8px !important; border-radius: 8px !important; background: #fff !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .qr-frame img { display: block; width: 108px !important; height: 108px !important; border-radius: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .qr-badge { font-size: 10px !important; padding: 3px 6px !important; gap: 4px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .qr-badge img { width: 16px !important; height: 16px !important; }
+  .showtime-refresh[data-ui-page="booking-confirmation"] .ticket-action-row > :is(a, button) { min-height: 34px !important; font-size: 11px !important; padding: 7px 5px !important; }
+
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-card { padding: 12px !important; gap: 8px !important; grid-template-rows: auto auto 1fr auto; align-content: start; border-radius: 12px !important; overflow: visible; transform: none !important; animation: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-top { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; padding: 0 0 8px !important; margin: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-top > strong { min-width: 0; font-size: 11px !important; font-weight: 550 !important; overflow-wrap: anywhere; text-align: right; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-status { min-height: 22px !important; padding: 3px 7px !important; font-size: 10px !important; font-weight: 550 !important; letter-spacing: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-main { display: grid !important; grid-template-columns: minmax(0, 1fr) 80px; align-items: start; gap: 10px !important; padding: 4px 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-main h2 { margin: 0 !important; font-size: 14px !important; font-weight: 650 !important; line-height: 1.35 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-show { margin: 4px 0 0 !important; font-size: 11px !important; font-weight: 450 !important; line-height: 1.4 !important; color: var(--ui-muted) !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-qr { padding: 4px !important; gap: 4px !important; border-radius: 8px !important; background: var(--ui-bg) !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-qr-badge { font-size: 8px !important; padding: 2px !important; gap: 2px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-qr-badge img { width: 12px !important; height: 12px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-qr-frame { padding: 4px !important; border-radius: 5px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-qr-frame img { width: 64px !important; height: 64px !important; border-radius: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-meta { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; align-content: start; gap: 4px 8px !important; padding: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-meta > div { padding: 4px 0 !important; border: 0 !important; border-bottom: 1px solid var(--ui-line) !important; border-radius: 0 !important; background: transparent !important; min-width: 0; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-meta > div:nth-last-child(-n+2) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-meta span { margin: 0 0 2px !important; font-size: 10px !important; line-height: 1.3 !important; font-weight: 450 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ui-muted) !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-meta strong { font-size: 11px !important; line-height: 1.4 !important; font-weight: 550 !important; overflow-wrap: anywhere; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-actions { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; justify-content: stretch !important; gap: 6px !important; padding: 10px 0 0 !important; margin-top: 10px !important; border-top: 1px solid var(--ui-line); }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-actions > :is(a, button, form) { flex: 1 1 80px; min-width: 0 !important; width: auto !important; margin: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-actions :is(.btn, .refund-status-btn) { min-height: 32px !important; padding: 6px 7px !important; font-size: 11px !important; line-height: 1.3 !important; font-weight: 550 !important; transform: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-actions form > button { width: 100% !important; }
+
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-summary { grid-template-columns: minmax(0, 1fr) 150px !important; align-items: end; gap: 14px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .cinema-side { display: block !important; min-height: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .cinema-side .next-btn { position: static !important; width: 100% !important; min-height: 40px !important; padding: 10px !important; font-size: 13px !important; margin: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn { gap: 2px !important; overflow: visible; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-name { padding: 0 !important; margin: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 11px !important; line-height: 14px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-price { display: block !important; width: 100%; max-width: 100%; padding: 0 1px !important; margin: 0 !important; background: transparent !important; font-size: 9px !important; font-weight: 450 !important; letter-spacing: -.2px; line-height: 11px !important; white-space: nowrap; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .my-bookings-page::before,
+  .showtime-refresh[data-ui-page="booking-mybookings"] .my-bookings-page::after,
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-header::before,
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-header::after,
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-card::before,
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-card::after { content: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-summary { padding: 8px 12px !important; min-height: 0 !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-summary strong { font-size: 20px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-summary :is(span, small) { font-size: 11px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-tabs { position: static !important; padding: 8px !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-head { padding: 10px 12px !important; margin-bottom: 12px !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-head h2 { font-size: 14px !important; }
+  .showtime-refresh[data-ui-page="booking-mybookings"] .booking-category-head p { font-size: 11px !important; margin: 4px 0 0 !important; }
+
+  @media (max-width: 1100px) {
+    .showtime-refresh[data-ui-page="booking-mybookings"] .booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 620px) {
+    .showtime-refresh[data-ui-page="booking-mybookings"] .booking-grid,
+    .showtime-refresh[data-ui-page="booking-confirmation"] .ticket { grid-template-columns: minmax(0, 1fr) !important; }
+    .showtime-refresh[data-ui-page="booking-confirmation"] .right { border-left: 0 !important; border-top: 1px dashed var(--ui-line); }
+    .showtime-refresh[data-ui-page="booking-seats"] .booking-summary { grid-template-columns: minmax(0, 1fr) !important; }
+    .showtime-refresh[data-ui-page="booking-mybookings"] .booking-actions :is(.btn, .refund-status-btn) { min-height: 36px !important; }
+  }
+  /* Seat selection is a compact workspace; checkout appears only on selection. */
+  .showtime-refresh[data-ui-page="booking-seats"] > .container.mt-5 { max-width: 1080px; margin-top: 12px !important; padding-bottom: 18px; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-booking-progress { max-width: 900px; margin: 0 auto 12px; padding: 8px 12px; border-radius: 9px; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-booking-progress li { font-size: 11px; gap: 6px; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-booking-progress li > span { width: 22px; height: 22px; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-page { max-width: 900px; padding: 0 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-hero { padding: 0 0 10px !important; margin: 0 0 10px !important; gap: 10px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-hero h1 { font-size: 18px !important; margin: 3px 0 !important; line-height: 1.3 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-hero p { font-size: 11px !important; line-height: 1.4 !important; margin: 4px 0 0 !important; font-weight: 450 !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-kicker { padding: 0 !important; min-height: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; font-size: 10px !important; letter-spacing: .03em !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-hero-actions { gap: 6px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-hero-actions .btn { min-height: 30px !important; padding: 6px 9px !important; font-size: 11px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .show-dates { margin: 0 0 8px !important; padding: 0 !important; gap: 6px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .date-chip { min-height: 0 !important; padding: 5px 9px !important; gap: 2px !important; border-radius: 7px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .date-chip span { font-size: 10px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .date-chip strong { font-size: 11px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line { width: calc(100% - 36px) !important; max-width: 620px; min-height: 0 !important; height: 30px !important; padding: 6px !important; margin: 10px auto 12px !important; border-top: 3px solid var(--ui-line) !important; background: var(--ui-bg) !important; box-shadow: none !important; filter: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line::before,
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line::after { content: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line span { font-size: 10px !important; line-height: 1.2 !important; color: var(--ui-muted) !important; letter-spacing: .1em !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line.has-trailer { max-width: 360px !important; height: 135px !important; margin: 10px auto 12px !important; border: 1px solid var(--ui-line) !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-board { padding: 10px 12px !important; border-radius: 10px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-orientation { padding: 6px 8px !important; margin: 0 auto 7px !important; gap: 10px !important; min-height: 0 !important; background: var(--ui-bg) !important; color: var(--ui-muted) !important; border: 1px solid var(--ui-line) !important; border-radius: 6px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-orientation :is(span, strong) { font-size: 10px !important; font-weight: 500 !important; color: var(--ui-muted) !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-scroll-cue { font-size: 10px !important; margin: 3px 0 6px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-row { gap: 6px !important; padding: 3px 0 !important; margin: 2px auto !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn { width: 42px !important; min-width: 42px !important; height: 42px !important; padding: 4px 1px !important; border-radius: 6px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-gap { width: 18px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .row-label { font-size: 11px !important; width: 18px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; align-items: center !important; gap: 14px !important; width: max-content; max-width: 100%; padding: 7px 2px !important; margin: 6px auto 0 !important; overflow-x: auto; overscroll-behavior-x: contain; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-group { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 8px !important; flex-shrink: 0; padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-item { display: inline-flex !important; align-items: center; gap: 4px !important; white-space: nowrap; font-size: 10px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-title { margin: 0 !important; font-size: 10px !important; font-weight: 550 !important; letter-spacing: 0 !important; white-space: nowrap; text-transform: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .legend-box { width: 10px !important; height: 10px !important; min-width: 10px; border-radius: 3px !important; filter: none !important; }
+  /* Keep receipt nodes available to the existing calculation and print scripts. */
+  .showtime-refresh[data-ui-page="booking-seats"] .booking-summary { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ticket-receipt { display: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"].has-seat-selection { padding-bottom: 96px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout {
+    position: fixed !important; left: 50%; bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(-50%) !important; z-index: 1050;
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important; gap: 16px !important;
+    width: min(560px, calc(100% - 24px)); margin: 0 !important;
+    padding: 12px 14px !important; border: 1px solid var(--ui-line) !important;
+    border-radius: 12px !important; background: var(--ui-surface) !important;
+    box-shadow: 0 6px 28px rgb(10 40 28 / 16%) !important;
+  }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout-copy { min-width: 0; display: grid; gap: 3px; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout-copy strong { font-size: 12px !important; line-height: 1.4; font-weight: 550; overflow-wrap: anywhere; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout-copy span { font-size: 16px !important; line-height: 1.3; font-weight: 650; color: var(--ui-primary); }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout .next-btn { width: auto !important; min-width: 100px !important; min-height: 40px !important; margin: 0 !important; font-size: 13px !important; padding: 10px 18px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout[hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    .showtime-refresh[data-ui-page="booking-seats"] > .container.mt-5 { padding-right: 10px; padding-left: 10px; }
+    .showtime-refresh[data-ui-page="booking-seats"] .ui-booking-progress li > strong { font-size: 9px !important; }
+    .showtime-refresh[data-ui-page="booking-seats"] .booking-hero { align-items: flex-start; }
+    .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout { bottom: max(8px, env(safe-area-inset-bottom)); padding: 10px 12px !important; gap: 10px !important; }
+  }
+  /* The curve marks the front of the hall; any trailer keeps its own player. */
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line:not(.has-trailer) { display: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-screen-curve {
+    width: calc(100% - 48px); max-width: 620px; height: 34px;
+    margin: 12px auto 10px; padding-top: 9px; text-align: center;
+    border: 0; border-top: 4px solid #acc9ba;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: transparent; color: var(--ui-muted);
+  }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-screen-curve span { font-size: 10px; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-row { margin-bottom: 18px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn .seat-price {
+    position: absolute !important; top: calc(100% + 4px); left: 0;
+    display: block !important; width: 100%; margin: 0 !important;
+    padding: 0 !important; background: transparent !important;
+    color: var(--ui-muted) !important; line-height: 11px !important;
+    font-size: 9px !important; text-align: center; pointer-events: none;
+  }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.selected .seat-price { color: var(--ui-primary) !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.locked .seat-price { color: #6d28d9 !important; }
+  html[data-theme="dark"] .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.locked .seat-price { color: #c4b5fd !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .seat-btn.locked .seat-name::before { content: "\1F512\00A0"; font-size: 8px; }
+  /* The trailer itself follows the curved cinema screen outline. */
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line.has-trailer {
+    width: min(100%, 480px) !important; max-width: 480px !important;
+    height: clamp(125px, 28vw, 170px) !important;
+    padding: 0 !important; margin: 12px auto 16px !important;
+    border: 2px solid #91b4a2 !important;
+    border-radius: 50% 50% 50% 50% / 12% 12% 12% 12% !important;
+    overflow: hidden !important; background: #101918 !important;
+    box-shadow: 0 4px 14px rgb(15 45 30 / 10%) !important;
+  }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line.has-trailer iframe { width: 100% !important; height: 100% !important; opacity: .9 !important; filter: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line.has-trailer > span { bottom: 9px !important; color: #ffffff !important; background: rgb(0 0 0 / 55%) !important; padding: 3px 8px !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .screen-line.has-trailer ~ .ui-screen-curve { display: none !important; }
+  .showtime-refresh[data-ui-page="booking-seats"] .ui-seat-checkout-copy small {
+    display: block; max-height: 3em; overflow: auto;
+    font-size: 11px; line-height: 1.5; color: var(--ui-muted);
+  }
+  .showtime-refresh[data-ui-page="booking-seats"].has-seat-selection { padding-bottom: 120px !important; }
+  .showtime-refresh [hidden] { display: none !important; }
+}

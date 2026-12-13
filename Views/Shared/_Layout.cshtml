@@ -1,4 +1,12 @@
-﻿@inject showTime.Data.ApplicationDbContext AppDb
+@{
+    // Profile screens keep their existing presentation; all other pages use the redesign.
+    var uiController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var uiAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var uiPreserveProfile = (uiController == "Profile" && uiAction == "MyProfile")
+        || (uiController == "Developer" && uiAction == "Profile");
+    var uiPage = $"{uiController}-{uiAction}".ToLowerInvariant();
+}
+@inject showTime.Data.ApplicationDbContext AppDb
 @inject showTime.Services.RbacService RbacService
 <!DOCTYPE html>
 <html lang="en">
@@ -2871,6 +2879,13 @@ main,
 
 </style>
 
+@if (!uiPreserveProfile)
+{
+<link rel="stylesheet" href="~/css/showtime-refresh.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/showtime-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/showtime-consistency.css" asp-append-version="true" />
+<script src="~/js/showtime-ui.js" asp-append-version="true" defer></script>
+}
 </head>
 
 @{
@@ -2893,7 +2908,11 @@ main,
         RbacService.HasAnyActiveRole(protectedCaptureUserId, "AMAR_SUPER_ADMIN", "AMAR_ADMIN");
 }
 
-<body data-capture-allowed="@canUseProtectedCapture.ToString().ToLowerInvariant()" data-print-user="@normalizedGlobalSupportDisplayName">
+<body class="@(uiPreserveProfile ? "" : "showtime-refresh")" data-ui-page="@uiPage" data-capture-allowed="@canUseProtectedCapture.ToString().ToLowerInvariant()" data-print-user="@normalizedGlobalSupportDisplayName">
+    @if (!uiPreserveProfile)
+{
+<a class="ui-skip-link no-print" href="#app-main">Skip to content</a>
+}
     <div class="capture-protection-overlay no-print" data-capture-protection-overlay aria-hidden="true">
         <div>
             <strong>Protected Screen</strong>
@@ -3208,7 +3227,7 @@ z-index:9999;">
 </nav>
 </header>
 
-<div class="container mt-5">
+<main id="app-main" class="container mt-5" tabindex="-1">
     @if (showAppSearch)
     {
         <div class="app-page-tools no-print">
@@ -3233,24 +3252,33 @@ z-index:9999;">
         <div class="app-filter-panel no-print"
              data-app-filter
              data-app-filter-target=".booking-card, .transaction-table tbody tr">
-            <input type="text"
+            <div class="ui-filter-field"><label class="ui-filter-label" for="recordFilterSearch">Search</label>
+            <input id="recordFilterSearch" type="text"
                    data-app-filter-search
+                   aria-label="Search records"
                    placeholder="Search records" />
-            <select data-app-filter-status>
+            </div>
+            <div class="ui-filter-field"><label class="ui-filter-label" for="recordFilterStatus">Status</label>
+            <select id="recordFilterStatus" data-app-filter-status aria-label="Filter by status">
                 <option value="">All Status</option>
                 <option value="SUCCESS">SUCCESS</option>
                 <option value="PENDING">PENDING</option>
                 <option value="FAILED">FAILED</option>
+                @if (currentController == "Booking")
+                {
                 <option value="CONFIRMED">CONFIRMED</option>
                 <option value="CANCELLED">CANCELLED</option>
                 <option value="EXPIRED">EXPIRED</option>
                 <option value="CHECKED OUT">CHECKED OUT</option>
+                }
                 <option value="REFUND_PENDING">REFUND PENDING</option>
                 <option value="REFUNDED">REFUNDED</option>
                 <option value="REJECTED">REJECTED</option>
                 <option value="RETRY">RETRY</option>
             </select>
-            <select data-app-filter-method>
+            </div>
+            <div class="ui-filter-field"><label class="ui-filter-label" for="recordFilterMethod">Payment method</label>
+            <select id="recordFilterMethod" data-app-filter-method aria-label="Filter by payment method">
                 <option value="">All Methods</option>
                 <option value="UPI">UPI</option>
                 <option value="CARD">CARD</option>
@@ -3258,22 +3286,25 @@ z-index:9999;">
                 <option value="WALLET">WALLET</option>
                 <option value="QR">QR</option>
             </select>
-            <select data-app-filter-sort>
-                <option value="showtime-asc">Show Time</option>
-                <option value="showtime-desc">Show Time Desc</option>
+            </div>
+            <div class="ui-filter-field"><label class="ui-filter-label" for="recordFilterSort">Sort by</label>
+            <select id="recordFilterSort" data-app-filter-sort aria-label="Sort records">
+                <option value="showtime-asc">@(currentController == "Transaction" ? "Payment date: oldest" : "Show time: earliest")</option>
+                <option value="showtime-desc">@(currentController == "Transaction" ? "Payment date: newest" : "Show time: latest")</option>
                 <option value="booked-desc">Booked Latest</option>
                 <option value="booked-asc">Booked Oldest</option>
                 <option value="amount-desc">Amount High</option>
                 <option value="amount-asc">Amount Low</option>
                 <option value="status-asc">Status A-Z</option>
             </select>
+            </div>
             <button type="button" data-app-filter-reset>
                 Reset
             </button>
         </div>
     }
     @RenderBody()
-</div>
+</main>
 
 <div class="amaro-widget no-print" data-amaro-widget data-amaro-logged-in="@(isLoggedIn.ToString().ToLowerInvariant())">
         <button class="amaro-launcher" type="button" data-amaro-toggle aria-expanded="false" aria-controls="amaroPanel">

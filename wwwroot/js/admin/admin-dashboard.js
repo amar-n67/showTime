@@ -160,11 +160,13 @@ body {
     margin: 0;
     color: #111827;
     font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
 }
 .export-sheet {
     position: relative;
     min-height: 720px;
-    padding: 24px;
+    padding: 16px;
 }
 .export-watermark {
     position: fixed;
@@ -182,12 +184,12 @@ body {
 }
 h1 {
     margin: 0 0 4px;
-    font-size: 24px;
+    font-size: 18px;
 }
 .export-meta {
     margin: 0 0 18px;
     color: #475569;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
 }
 table {
@@ -197,19 +199,19 @@ table {
 }
 td {
     border: 1px solid #cbd5e1;
-    padding: 7px 9px;
+    padding: 5px 7px;
     vertical-align: top;
-    font-size: 12px;
+    font-size: 11px;
     mso-number-format: "\\@";
 }
 .export-heading td {
-    background: #111827;
+    background: #173f36;
     color: #ffffff;
     font-weight: 700;
     text-align: center;
 }
 .export-gap td {
-    height: 18px;
+    height: 12px;
     border: 0;
     background: transparent;
 }

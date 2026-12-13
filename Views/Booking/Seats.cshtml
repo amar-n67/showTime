@@ -55,6 +55,8 @@ var selectedStartLocal =
 ShowTimeFormatter.ToAppLocal(Model.StartTime);
 }
 
+<partial name="_BookingProgress" />
+
 <section class="booking-page">
 
 <div class="booking-hero">
@@ -160,6 +162,9 @@ allowfullscreen>
 
 
 
+<div class="ui-screen-curve no-print" aria-label="Screen at the front of the seats">
+    <span>Screen</span>
+</div>
 <div class="seat-board" aria-label="Seat layout. Screen is at the top and premium seats are at the back.">
 <div class="seat-orientation">
     <span>Front / Screen</span>
@@ -256,7 +261,7 @@ allowfullscreen>
 
                     <div class="seat-price">
 
-                        ₹@seat.Price
+                        ₹@seat.Price.ToString("0.##")
 
                     </div>
 
@@ -391,35 +396,19 @@ Premium available
     </div>
 
 
-    <div class="cinema-side">
-
-        <div class="booking-action-card">
-
-            <div class="booking-action-icon" aria-hidden="true">
-                🎟
-            </div>
-
-            <div class="booking-action-copy">
-                <span>Booking Flow</span>
-                <strong>Choose seats, then continue</strong>
-                <small>Your selected seats and total update on the receipt.</small>
-            </div>
-
-            <div class="booking-flow-steps" aria-hidden="true">
-                <span class="active">1</span>
-                <span>2</span>
-                <span>3</span>
-            </div>
-
+    <div class="cinema-side ui-seat-checkout no-print" id="seatCheckoutBar"
+         role="region" aria-label="Selected seats checkout" hidden>
+        <div class="ui-seat-checkout-copy" aria-live="polite" aria-atomic="true">
+            <strong data-ui-seat-summary></strong>
+            <small data-ui-seat-prices tabindex="0" aria-label="Selected seat prices"></small>
+            <span data-ui-seat-total></span>
         </div>
-
-
         <button
         type="button"
         class="btn next-btn"
         onclick="nextStep()">
 
-            Next →
+            Next
 
         </button>
 

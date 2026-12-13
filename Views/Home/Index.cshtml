@@ -58,33 +58,26 @@
 }
 
 <section class="showtime-page">
-    <div class="showtime-hero" data-showtime-motion>
-        <div class="showtime-hero-copy">
-            <span class="showtime-kicker">NOW SHOWING</span>
-            <h1 class="showtime-title">showTime</h1>
-            <p>@userName, find a show near you.</p>
+    <header class="ui-discover-header">
+        <div>
+            <span class="ui-eyebrow">Discover</span>
+            <h1>Find your next show</h1>
+            <p>@userName, browse shows, choose a time, and book your seats.</p>
         </div>
-        <div class="showtime-hero-stage" data-showtime-motion aria-label="showTime booking stage">
-            <div class="showtime-stage-screen">
-                <div class="showtime-stage-top">
-                    <span>Live board</span>
-                    <strong>@selectedTypeLabel</strong>
-                </div>
-                <div class="showtime-stage-brand">
-                    <img class="showtime-hero-logo" src="@Url.Content("~/images/brand/showtime-login-logo-tight.png")" alt="" />
-                    <div class="showtime-summary">
-                        <span>Available Shows</span>
-                        <strong>@Model.HomeShows.Count</strong>
-                        <small>@selectedTypeLabel</small>
-                    </div>
-                </div>
-            </div>
+        <div class="ui-result-summary" role="status" aria-live="polite">
+            <strong data-ui-show-count>@Model.HomeShows.Count</strong>
+            <span>@(platformMode ? "platforms & titles" : "shows available")</span>
         </div>
-    </div>
+    </header>
 
-    <div class="screen-advice showtime-screen-advice" role="note">
-        Best on laptop or desktop.
-    </div>
+    <nav class="ui-category-tabs" aria-label="Show categories">
+        @foreach (var category in new[] { "All", "Movie", "Live", "Standup", "News", "OTT", "Music" })
+        {
+            <button type="button" data-ui-category="@category" class="ui-category-tab @(selectedTypeLabel == category ? "active" : "")"
+                    aria-pressed="@((selectedTypeLabel == category).ToString().ToLowerInvariant())"
+                    onclick="changeShowType('@category')">@(category == "All" ? "All shows" : category == "Movie" ? "Movies" : category)</button>
+        }
+    </nav>
 
 <div class="showtime-controls @(platformMode ? "platform-mode" : "is-filter-collapsed")" data-showtime-filter-shell>
     <button type="button"
@@ -93,22 +86,22 @@
             aria-expanded="false"
             onclick="toggleShowtimeFilters()">
         <span>
-            <strong>Search & filters</strong>
-            <small>Refine shows, dates, location, and sort order</small>
+            <strong>Filters</strong>
+            <small>Show type, location, date and sort</small>
         </span>
         <span class="showtime-filter-arrow" aria-hidden="true">&#9660;</span>
     </button>
     <div class="location-field search-filter-field">
-        <label for="showtimeSearch">Search</label>
+        <label for="showtimeSearch">Search shows</label>
         <input id="showtimeSearch"
                class="form-control"
                type="search"
                data-app-search-input
-               placeholder="Title, venue, city..."
+               placeholder="Search title, venue, city or cast"
                autocomplete="off"
                oninput="applyLocationFilter()" />
     </div>
-    <div class="location-field">
+    <div class="location-field ui-type-filter-internal" hidden>
         <label for="showTypeFilter">Show type</label>
         <select id="showTypeFilter" class="form-control" onchange="changeShowType(this.value)">
             <option value="All" selected="@(selectedTypeLabel == "All" ? "selected" : null)">All</option>
@@ -157,7 +150,7 @@
             <span>Clear</span>
         </button>
     </div>
-    <div class="location-panel" id="locationPanel" hidden>
+    <div class="location-panel" id="locationPanel" aria-label="Filter by location" hidden>
         <div class="location-strip">
             <div class="location-field">
                 <label for="country">Country</label>
@@ -393,7 +386,7 @@ data-time="@showStart.TimeOfDay.TotalMinutes.ToString(System.Globalization.Cultu
             <img class="swap-image active"
                  src="@(string.IsNullOrEmpty(item.PosterUrl)
                  ? "/images/default1.jpg"
-                 : item.PosterUrl)" />
+                 : item.PosterUrl)" alt="@(item.Title ?? "Show poster")" loading="lazy" />
 
             @if(!string.IsNullOrEmpty(item.Images))
             {
@@ -402,13 +395,14 @@ data-time="@showStart.TimeOfDay.TotalMinutes.ToString(System.Globalization.Cultu
                 StringSplitOptions.RemoveEmptyEntries))
                 {
                     <img class="swap-image"
-                         src="@img.Trim()" />
+                         src="@img.Trim()" alt="@(item.Title ?? "Show image")" loading="lazy" />
                 }
             }
 
         </div>
 
 <div class="movie-details">
+    <span class="ui-show-category">@item.ShowType</span>
 
     <div class="detail-row">
 
@@ -4070,7 +4064,7 @@ html[data-theme="dark"] .showtime-stage-screen {
         display: none !important;
     }
 
-    .showtime-controls:not(.platform-mode).is-filter-collapsed > .location-field,
+    .showtime-controls:not(.platform-mode).is-filter-collapsed > .location-field:not(.search-filter-field),
     .showtime-controls:not(.platform-mode).is-filter-collapsed > .location-picker,
     .showtime-controls:not(.platform-mode).is-filter-collapsed > .location-panel,
     .showtime-controls:not(.platform-mode).is-filter-collapsed > .location-status {
