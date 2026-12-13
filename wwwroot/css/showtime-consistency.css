@@ -1213,3 +1213,44 @@
   body.showtime-refresh[data-ui-page] [data-amaro-thread] { grid-row: 4; }
   body.showtime-refresh[data-ui-page] [data-amaro-form] { grid-row: 5; }
 }
+
+/* Final interaction palette: identical hover and selection colors in every theme. */
+@media screen {
+  html[data-theme][data-theme] body.showtime-refresh[data-ui-page] :is(
+    button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"],
+    a[class*="btn"], a[class*="button"], label[class*="btn"],
+    .admin-nav a, .film-support-dropdown a, .alert-support-options a,
+    .booking-category-tab, .developer-menu-links a, .developer-support-card,
+    .social-link, .platform-card, .admin-page-nav-btn, .payment-option
+  ):is(:hover, .active, .selected, .developer-menu-active, [aria-pressed="true"],
+    [aria-selected="true"], [aria-current="page"], [aria-expanded="true"], :has(> input:checked)):not(:disabled):not(.disabled):not([aria-disabled="true"]):not(.locked):not(.booked) {
+    background: #facc15 !important; background-image: none !important;
+    border-color: #ca8a04 !important; color: #1c1917 !important; text-shadow: none !important;
+    --bs-btn-hover-bg: #facc15; --bs-btn-active-bg: #facc15;
+    --bs-btn-hover-color: #1c1917; --bs-btn-active-color: #1c1917;
+  }
+  html[data-theme][data-theme] body.showtime-refresh[data-ui-page] :is(
+    button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"],
+    a[class*="btn"], a[class*="button"], label[class*="btn"],
+    .admin-nav a, .film-support-dropdown a, .alert-support-options a,
+    .booking-category-tab, .developer-menu-links a, .developer-support-card,
+    .social-link, .platform-card, .admin-page-nav-btn, .payment-option
+  ):is(:hover, .active, .selected, .developer-menu-active, [aria-pressed="true"],
+    [aria-selected="true"], [aria-current="page"], [aria-expanded="true"], :has(> input:checked)):not(:disabled):not(.disabled):not([aria-disabled="true"]):not(.locked):not(.booked) :is(
+    .film-nav-label, .film-nav-icon, .admin-nav-main, .admin-nav-label, .admin-nav-icon,
+    .theme-icon, .platform-copy, .platform-copy small, .platform-open, .payment-option-title,
+    .payment-option-copy, .payment-option-copy small
+  ) {
+    color: #1c1917 !important; text-shadow: none !important;
+  }
+  html[data-theme][data-theme] body.showtime-refresh[data-ui-page] :is(
+    button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"],
+    a[class*="btn"], a[class*="button"], label[class*="btn"],
+    .admin-nav a, .film-support-dropdown a, .alert-support-options a,
+    .booking-category-tab, .developer-menu-links a, .developer-support-card,
+    .social-link, .platform-card, .admin-page-nav-btn, .payment-option
+  ):is(:hover, .active, .selected, .developer-menu-active, [aria-pressed="true"],
+    [aria-selected="true"], [aria-current="page"], [aria-expanded="true"], :has(> input:checked)):not(:disabled):not(.disabled):not([aria-disabled="true"]):not(.locked):not(.booked) > :is(span, strong, small, i):not([role="tooltip"]):not(.app-info):not(.wallet-info) {
+    color: #1c1917 !important; text-shadow: none !important;
+  }
+}
