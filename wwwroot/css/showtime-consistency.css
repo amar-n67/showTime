@@ -312,3 +312,37 @@
     body.showtime-refresh[data-ui-page="booking-mybookings"] .app-filter-panel [data-app-filter-reset] { min-height: 36px !important; height: 36px !important; }
   }
 }
+
+/* Clear, compact status information controls on ticket history. */
+@media screen {
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info {
+    flex: 0 0 auto; margin-left: 5px !important;
+  }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-btn {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    flex: 0 0 20px; width: 20px !important; height: 20px !important;
+    min-width: 20px !important; min-height: 20px !important; padding: 0 !important;
+    border: 1px solid #315b4c !important; border-radius: 50% !important;
+    background: #e5f3ec !important; color: #173f32 !important;
+    font-family: system-ui, sans-serif !important; font-size: 12px !important;
+    font-weight: 650 !important; line-height: 1 !important;
+    opacity: 1 !important; box-shadow: none !important; cursor: pointer;
+  }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-btn:hover {
+    background: #173f32 !important; color: #fff !important; transform: none;
+  }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-btn:focus-visible {
+    outline: 2px solid #168f98 !important; outline-offset: 2px;
+    background: #173f32 !important; color: #fff !important;
+  }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-popover {
+    left: -55px; bottom: auto; top: calc(100% + 7px);
+    width: min(240px, 65vw); padding: 9px 10px; border-radius: 7px;
+    font-size: 11px !important; font-weight: 450 !important; line-height: 1.5;
+    transform: translate(0, 4px);
+  }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info-popover::after { display: none; }
+  body.showtime-refresh[data-ui-page="booking-mybookings"] .app-info:is(:hover, :focus-within) .app-info-popover {
+    transform: translate(0, 0);
+  }
+}
