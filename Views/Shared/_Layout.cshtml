@@ -1,9 +1,8 @@
 @{
-    // Profile screens keep their existing presentation; all other pages use the redesign.
+    // My Profile retains its existing presentation; other pages use the shared UI.
     var uiController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var uiAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
-    var uiPreserveProfile = (uiController == "Profile" && uiAction == "MyProfile")
-        || (uiController == "Developer" && uiAction == "Profile");
+    var uiPreserveProfile = uiController == "Profile" && uiAction == "MyProfile";
     var uiPage = $"{uiController}-{uiAction}".ToLowerInvariant();
 }
 @inject showTime.Data.ApplicationDbContext AppDb
