@@ -865,3 +865,25 @@
     color: #1c1917 !important; text-shadow: none !important;
   }
 }
+
+/* Consistent breathing room between shared navigation and page content. */
+@media screen {
+  body.showtime-refresh[data-ui-page] { --ui-header-content-gap: 14px; }
+  body.showtime-refresh[data-ui-page] > header {
+    display: flow-root; margin-bottom: 0 !important;
+  }
+  body.showtime-refresh[data-ui-page] > header > .film-navbar { margin-bottom: 0 !important; }
+  body.showtime-refresh[data-ui-page] > main#app-main.container {
+    display: flow-root; margin-top: 0 !important;
+    padding-top: var(--ui-header-content-gap) !important;
+  }
+  body.showtime-refresh[data-ui-page] > main#app-main.container > :first-child {
+    margin-top: 0 !important;
+  }
+  body.showtime-refresh[data-ui-page] main#app-main.admin-main > .admin-topbar {
+    margin-bottom: var(--ui-header-content-gap) !important;
+  }
+  body.showtime-refresh[data-ui-page] main#app-main.admin-main > .admin-topbar + * {
+    margin-top: 0 !important;
+  }
+}
