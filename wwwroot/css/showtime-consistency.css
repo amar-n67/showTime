@@ -424,3 +424,32 @@
     width: auto !important; min-width: 0 !important; white-space: nowrap;
   }
 }
+
+/* Isolate info controls from uppercase labels, card spacing and global button rules. */
+@media screen {
+  body.showtime-refresh[data-ui-page] :is(.app-info, .wallet-info) {
+    position: relative; display: inline-flex !important; align-items: center;
+    flex: 0 0 auto; width: auto !important; min-width: 0 !important;
+    margin: 0 0 0 5px !important; padding: 0 !important;
+    vertical-align: middle; letter-spacing: 0 !important; text-transform: none !important;
+    line-height: 1 !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn) {
+    box-sizing: border-box !important; appearance: none;
+    width: 20px !important; min-width: 20px !important; max-width: 20px !important;
+    height: 20px !important; min-height: 20px !important; max-height: 20px !important;
+    margin: 0 !important; padding: 0 !important; flex: 0 0 20px !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+    font-style: normal !important; text-indent: 0 !important; text-shadow: none !important;
+    overflow: visible; vertical-align: middle; transform: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn)::before,
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn)::after { content: none !important; }
+  body.showtime-refresh[data-ui-page] :is(.app-info-btn, .wallet-info-btn) .action-icon-inline { display: none !important; }
+  body.showtime-refresh[data-ui-page] :is(.app-info-popover, .wallet-info-popover) {
+    margin: 0 !important; text-transform: none !important; letter-spacing: 0 !important;
+    font-size: 11px !important; font-weight: 450 !important; line-height: 1.5 !important;
+    text-align: left; white-space: normal;
+  }
+  body.showtime-refresh[data-ui-page] :is(.app-info, .wallet-info):is(:hover, :focus-within) { z-index: 1001; }
+}
