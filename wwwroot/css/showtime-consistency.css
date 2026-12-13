@@ -453,3 +453,44 @@
   }
   body.showtime-refresh[data-ui-page] :is(.app-info, .wallet-info):is(:hover, :focus-within) { z-index: 1001; }
 }
+
+/* Compact navigation controls; existing menu expansion and links stay intact. */
+@media screen {
+  body.showtime-refresh[data-ui-page] :is(.film-mobile-menu-btn, .film-nav-btn, .theme-toggle-btn,
+    .admin-nav a, .admin-nav-button, .film-support-dropdown a) {
+    min-height: 34px !important; height: auto !important; min-width: 0 !important;
+    padding: 7px 10px !important; gap: 6px !important; border-radius: 7px !important;
+    font-size: 12px !important; font-weight: 500 !important; line-height: 1.4 !important;
+    letter-spacing: 0 !important; text-transform: none !important;
+    box-shadow: none !important; text-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-nav-label, .film-mobile-menu-btn > span:not(.film-mobile-menu-icon),
+    .theme-toggle-btn > span:not(.theme-icon), .admin-nav a > span:not(.admin-nav-icon), .admin-nav-button > span:not(.admin-nav-icon)) {
+    font-size: 12px !important; font-weight: 500 !important; line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-nav-icon, .film-mobile-menu-icon, .theme-icon, .admin-nav-icon) {
+    width: 18px !important; height: 18px !important; min-width: 18px !important;
+    font-size: 15px !important; padding: 0 !important; background: transparent !important;
+    box-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-nav-icon, .film-mobile-menu-icon, .admin-nav-icon) svg {
+    width: 16px !important; height: 16px !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-navigation-links, .theme-switcher) {
+    padding: 5px !important; gap: 5px !important; border-radius: 8px !important; box-shadow: none !important;
+  }
+  body.showtime-refresh[data-ui-page] :is(.film-actions, .film-menu) { gap: 8px !important; }
+  body.showtime-refresh[data-ui-page] .film-user-card {
+    min-height: 0 !important; padding: 7px 9px !important; gap: 8px; border-radius: 8px; box-shadow: none;
+  }
+  body.showtime-refresh[data-ui-page] .film-email { font-size: 12px !important; font-weight: 550 !important; }
+  body.showtime-refresh[data-ui-page] .film-avatar { width: 32px; height: 32px; box-shadow: none; }
+  body.showtime-refresh[data-ui-page] :is(.film-mobile-menu-btn, .film-nav-btn, .theme-toggle-btn, .admin-nav a):focus-visible {
+    outline: 2px solid var(--ui-primary) !important; outline-offset: 2px;
+  }
+  @media (pointer: coarse), (max-width: 600px) {
+    body.showtime-refresh[data-ui-page] :is(.film-mobile-menu-btn, .film-nav-btn, .theme-toggle-btn,
+      .admin-nav a, .admin-nav-button, .film-support-dropdown a) { min-height: 40px !important; }
+  }
+}
