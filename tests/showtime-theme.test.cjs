@@ -11,6 +11,7 @@ function setup(saved, dark = false, blocked = false) {
     const root = { dataset: {}, style: {} };
     const buttons = ['system', 'dark', 'white', 'cinema'].map(choice => ({
         dataset: { themeChoice: choice }, classList: { toggle() {} },
+        listeners: {}, addEventListener(event, callback) { this.listeners[event] = callback; },
         attributes: {}, setAttribute(key, value) { this.attributes[key] = value; }
     }));
     const window = { matchMedia: () => media, addEventListener: (event, callback) => events[event] = callback };
@@ -60,4 +61,32 @@ test('theme works with unavailable browser storage', () => {
     assert.equal(s.root.dataset.theme, 'dark');
     s.api.apply('white', true);
     assert.equal(s.root.dataset.theme, 'white');
+});
+
+test('hover previews without saving and leaving restores the saved theme', () => {
+    const s = setup('white');
+    s.events.DOMContentLoaded();
+    s.buttons[1].listeners.mouseenter();
+    assert.equal(s.root.dataset.theme, 'dark');
+    assert.equal(s.storage.get('showTimeTheme'), 'white');
+    s.buttons[1].listeners.mouseleave();
+    assert.equal(s.root.dataset.theme, 'white');
+});
+test('click commitment remains after preview ends', () => {
+    const s = setup('white');
+    s.events.DOMContentLoaded();
+    s.buttons[3].listeners.mouseenter();
+    s.api.apply('cinema', true);
+    s.buttons[3].listeners.mouseleave();
+    assert.equal(s.root.dataset.theme, 'cinema');
+    assert.equal(s.storage.get('showTimeTheme'), 'cinema');
+});
+test('keyboard preview and Escape never save the preview', () => {
+    const s = setup('white');
+    s.events.DOMContentLoaded();
+    s.buttons[1].listeners.focus();
+    assert.equal(s.root.dataset.theme, 'dark');
+    s.buttons[1].listeners.keydown({ key: 'Escape' });
+    assert.equal(s.root.dataset.theme, 'white');
+    assert.equal(s.storage.get('showTimeTheme'), 'white');
 });

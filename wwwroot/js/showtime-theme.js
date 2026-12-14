@@ -37,6 +37,19 @@
     window.addEventListener('storage', event => {
         if (event.key === 'showTimeTheme' || event.key === null) apply(read());
     });
-    document.addEventListener('DOMContentLoaded', () => apply(read()));
+    document.addEventListener('DOMContentLoaded', () => {
+        apply(read());
+        document.querySelectorAll('[data-theme-choice], [data-admin-theme]').forEach(button => {
+            const choice = button.dataset.adminTheme || button.dataset.themeChoice;
+            // Preview never writes storage; existing click handlers save the choice.
+            button.addEventListener('mouseenter', () => apply(choice));
+            button.addEventListener('mouseleave', () => apply(read()));
+            button.addEventListener('focus', () => apply(choice));
+            button.addEventListener('blur', () => apply(read()));
+            button.addEventListener('keydown', event => {
+                if (event.key === 'Escape') apply(read());
+            });
+        });
+    });
     apply(read());
 })();
