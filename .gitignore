@@ -17,3 +17,6 @@ obj/
 out/
 publish/
 *.lscache
+
+# Isolated ChatGPT Sites source repository (has its own commits and deployment)
+sites-demo/.sites-checkout/
